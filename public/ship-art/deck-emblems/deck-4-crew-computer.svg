@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g_deck-4-crew-computer" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#241B4A"/>
+      <stop offset="100%" stop-color="#15112B"/>
+    </radialGradient>
+  </defs>
+
+  <polygon points="347.1,36.1 475.9,164.9 475.9,347.1 347.1,475.9 164.9,475.9 36.1,347.1 36.1,164.9 164.9,36.1" fill="url(#g_deck-4-crew-computer)" stroke="#A78BFA" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="337.9,58.3 453.7,174.1 453.7,337.9 337.9,453.7 174.1,453.7 58.3,337.9 58.3,174.1 174.1,58.3" fill="none" stroke="#7DD3FC" stroke-width="3" stroke-dasharray="10 7" stroke-opacity="0.75"/>
+
+  <!-- Top Deck Ribbon -->
+  <rect x="156" y="88" width="200" height="36" rx="18" fill="#070B14" stroke="#A78BFA" stroke-width="3.5"/>
+  <text x="256" y="112" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="800" letter-spacing="2.8">DECK 04</text>
+
+  <!-- Central Mission Emblem (shifted slightly up for generous banner clearance) -->
+  <g transform="translate(0, -14) scale(0.92)" style="transform-origin: 256px 256px;">
+    
+      <!-- Faceted Memory Crystal Column -->
+      <polygon points="256,158 318,214 300,322 256,352 212,322 194,214" fill="#2E1F5E" stroke="#C4B5FD" stroke-width="6"/>
+      <polygon points="256,158 318,214 256,246 194,214" fill="#A78BFA" fill-opacity="0.45"/>
+      <line x1="256" y1="246" x2="256" y2="352" stroke="#7DD3FC" stroke-width="4.5"/>
+      <!-- Neural circuit nodes -->
+      <line x1="146" y1="226" x2="194" y2="226" stroke="#7DD3FC" stroke-width="5"/>
+      <line x1="318" y1="226" x2="366" y2="226" stroke="#7DD3FC" stroke-width="5"/>
+      <line x1="158" y1="288" x2="206" y2="288" stroke="#A78BFA" stroke-width="5"/>
+      <line x1="306" y1="288" x2="354" y2="288" stroke="#A78BFA" stroke-width="5"/>
+      <circle cx="142" cy="226" r="10" fill="#7DD3FC"/>
+      <circle cx="370" cy="226" r="10" fill="#7DD3FC"/>
+      <circle cx="154" cy="288" r="10" fill="#C4B5FD"/>
+      <circle cx="358" cy="288" r="10" fill="#C4B5FD"/>
+      <circle cx="256" cy="246" r="13" fill="#FFFFFF"/>
+    
+  </g>
+
+  <!-- Bottom Nameplate Banner (100% contained inside every badge shape) -->
+  <rect x="116" y="340" width="280" height="48" rx="9" fill="#070B14" stroke="#A78BFA" stroke-width="3.5"/>
+  <text x="256" y="372" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" letter-spacing="1.8">CREW & COMP</text>
+  <text x="256" y="411" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800" letter-spacing="1.8">BOT FORGE · VAULT</text>
+</svg>

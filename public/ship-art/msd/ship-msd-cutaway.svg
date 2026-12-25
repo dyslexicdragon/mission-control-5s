@@ -1,0 +1,798 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1640" width="1200" height="1640" id="mission-control-msd">
+  <defs>
+    <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#060911"/>
+    </linearGradient>
+    <linearGradient id="hullGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="turboliftGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="50%" stop-color="#28F5A0" stop-opacity="0.45"/>
+      <stop offset="100%" stop-color="#FFB000" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="plasmaGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#28F5A0"/>
+      <stop offset="100%" stop-color="#38BDF8"/>
+    </linearGradient>
+    <pattern id="gridPat" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.45"/>
+    </pattern>
+    <filter id="glowSoft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- Trimaxion chrome-teardrop hull materials (v2) -->
+    <linearGradient id="chromeRim" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6F8299"/>
+      <stop offset="8%" stop-color="#E6EEF7"/>
+      <stop offset="18%" stop-color="#9FB2C8"/>
+      <stop offset="34%" stop-color="#F8FBFF"/>
+      <stop offset="50%" stop-color="#B9C8DA"/>
+      <stop offset="66%" stop-color="#F4F8FD"/>
+      <stop offset="82%" stop-color="#8FA3BA"/>
+      <stop offset="93%" stop-color="#DCE6F1"/>
+      <stop offset="100%" stop-color="#62758B"/>
+    </linearGradient>
+    <linearGradient id="chromeRimV" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#F8FBFF"/>
+      <stop offset="45%" stop-color="#A9BBD0"/>
+      <stop offset="100%" stop-color="#7C8FA6"/>
+    </linearGradient>
+    <linearGradient id="innerHull" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1B2638"/>
+      <stop offset="50%" stop-color="#0C1322"/>
+      <stop offset="100%" stop-color="#1B2638"/>
+    </linearGradient>
+    <linearGradient id="deckFill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#1A2638"/>
+      <stop offset="50%" stop-color="#0E1626"/>
+      <stop offset="100%" stop-color="#1A2638"/>
+    </linearGradient>
+    <linearGradient id="nacelleBody" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#5E7086"/>
+      <stop offset="14%" stop-color="#E3EBF5"/>
+      <stop offset="30%" stop-color="#8FA2B8"/>
+      <stop offset="48%" stop-color="#F6FAFF"/>
+      <stop offset="66%" stop-color="#9DB0C5"/>
+      <stop offset="86%" stop-color="#D6E0EC"/>
+      <stop offset="100%" stop-color="#56687C"/>
+    </linearGradient>
+    <linearGradient id="pylonChrome" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#7C8EA4"/>
+      <stop offset="50%" stop-color="#E6EDF6"/>
+      <stop offset="100%" stop-color="#6B7E94"/>
+    </linearGradient>
+    <radialGradient id="bussardGlow" cx="50%" cy="40%" r="60%">
+      <stop offset="0%" stop-color="#F0FBFF"/>
+      <stop offset="35%" stop-color="#7DD3FC"/>
+      <stop offset="75%" stop-color="#1D8FE0"/>
+      <stop offset="100%" stop-color="#0B3D6B"/>
+    </radialGradient>
+    <linearGradient id="plumeGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#BAF0FF" stop-opacity="0.95"/>
+      <stop offset="45%" stop-color="#38BDF8" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#1D4ED8" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sheenBand" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="30%" stop-color="#FFFFFF" stop-opacity="0.85"/>
+      <stop offset="70%" stop-color="#FFFFFF" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="glowIon" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="5" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <clipPath id="msdInnerCavityClip"><path d="M 360.0 124.0 C 369.0 124.3 396.3 122.3 414.0 126.0 C 431.7 129.7 451.3 136.3 466.0 146.0 C 480.7 155.7 491.7 169.0 502.0 184.0 C 512.3 199.0 517.3 211.7 528.0 236.0 C 538.7 260.3 552.0 294.3 566.0 330.0 C 580.0 365.7 599.7 410.0 612.0 450.0 C 624.3 490.0 634.0 531.7 640.0 570.0 C 646.0 608.3 648.0 643.3 648.0 680.0 C 648.0 716.7 644.7 752.5 640.0 790.0 C 635.3 827.5 627.3 866.7 620.0 905.0 C 612.7 943.3 604.0 982.5 596.0 1020.0 C 588.0 1057.5 580.0 1094.2 572.0 1130.0 C 564.0 1165.8 556.7 1203.3 548.0 1235.0 C 539.3 1266.7 530.3 1295.8 520.0 1320.0 C 509.7 1344.2 498.7 1364.3 486.0 1380.0 C 473.3 1395.7 457.7 1405.7 444.0 1414.0 C 430.3 1422.3 418.0 1426.7 404.0 1430.0 C 390.0 1433.3 367.3 1433.3 360.0 1434.0 C 352.7 1433.3 330.0 1433.3 316.0 1430.0 C 302.0 1426.7 289.7 1422.3 276.0 1414.0 C 262.3 1405.7 246.7 1395.7 234.0 1380.0 C 221.3 1364.3 210.3 1344.2 200.0 1320.0 C 189.7 1295.8 180.7 1266.7 172.0 1235.0 C 163.3 1203.3 156.0 1165.8 148.0 1130.0 C 140.0 1094.2 132.0 1057.5 124.0 1020.0 C 116.0 982.5 107.3 943.3 100.0 905.0 C 92.7 866.7 84.7 827.5 80.0 790.0 C 75.3 752.5 72.0 716.7 72.0 680.0 C 72.0 643.3 74.0 608.3 80.0 570.0 C 86.0 531.7 95.7 490.0 108.0 450.0 C 120.3 410.0 140.0 365.7 154.0 330.0 C 168.0 294.3 181.3 260.3 192.0 236.0 C 202.7 211.7 207.7 199.0 218.0 184.0 C 228.3 169.0 239.3 155.7 254.0 146.0 C 268.7 136.3 288.3 129.7 306.0 126.0 C 323.7 122.3 351.0 124.3 360.0 124.0 Z" transform="translate(360 779) scale(0.945 0.972) translate(-360 -779)"/></clipPath>
+  </defs>
+
+  <!-- Background &amp; Blueprint Grid -->
+  <rect width="1200" height="1640" fill="url(#bgGrad)"/>
+  <rect width="1200" height="1640" fill="url(#gridPat)"/>
+
+  <!-- Top LCARS / NASA Header Bar -->
+  <g id="msd-header">
+    <rect x="28" y="22" width="1144" height="82" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <rect x="28" y="22" width="14" height="82" rx="4" fill="#38BDF8"/>
+    <rect x="52" y="34" width="120" height="24" rx="4" fill="#1E3A5F" stroke="#38BDF8" stroke-width="1"/>
+    <text x="112" y="50" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="12" font-weight="700" letter-spacing="1.2">NCC-0282</text>
+    <text x="188" y="54" fill="#F8FAFC" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="1.5">MASTER SYSTEMS DISPLAY — VERTICAL CUTAWAY</text>
+    <text x="54" y="84" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="13" letter-spacing="1">BOT MISSION CONTROL · 7-DECK STARSHIP ARCHITECTURE + HOLODECK SANDBOX · KSP2 × NASA FLIGHT DECK</text>
+    <rect x="985" y="38" width="168" height="48" rx="6" fill="#0B1324" stroke="#28F5A0" stroke-width="1.2"/>
+    <circle cx="1006" cy="62" r="5.5" fill="#28F5A0" filter="url(#glowSoft)"/>
+    <text x="1020" y="58" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="11" font-weight="700" letter-spacing="1">ALL DECKS ONLINE</text>
+    <text x="1020" y="75" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10">8 SPACES · 18 CREW</text>
+  </g>
+
+  <!-- Left Elevation Scale Rail -->
+  <g id="elevation-rail" opacity="0.85">
+    <line x1="48" y1="168" x2="48" y2="1400" stroke="#334155" stroke-width="2"/>
+    
+        <line x1="38" y1="235" x2="58" y2="235" stroke="#38BDF8" stroke-width="2"/>
+        <text x="34" y="239" text-anchor="end" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D1</text>
+      
+        <line x1="38" y1="380" x2="58" y2="380" stroke="#F59E0B" stroke-width="2"/>
+        <text x="34" y="384" text-anchor="end" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D2</text>
+      
+        <line x1="38" y1="530" x2="58" y2="530" stroke="#28F5A0" stroke-width="2"/>
+        <text x="34" y="534" text-anchor="end" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D3</text>
+      
+        <line x1="38" y1="682.5" x2="58" y2="682.5" stroke="#A78BFA" stroke-width="2"/>
+        <text x="34" y="686.5" text-anchor="end" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D4</text>
+      
+        <line x1="38" y1="832.5" x2="58" y2="832.5" stroke="#FF4D5E" stroke-width="2"/>
+        <text x="34" y="836.5" text-anchor="end" fill="#FF4D5E" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D5</text>
+      
+        <line x1="38" y1="982.5" x2="58" y2="982.5" stroke="#2DD4BF" stroke-width="2"/>
+        <text x="34" y="986.5" text-anchor="end" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D6</text>
+      
+        <line x1="38" y1="1137.5" x2="58" y2="1137.5" stroke="#60A5FA" stroke-width="2"/>
+        <text x="34" y="1141.5" text-anchor="end" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="11" font-weight="700">D7</text>
+      
+        <line x1="38" y1="1305" x2="58" y2="1305" stroke="#FFB000" stroke-width="2"/>
+        <text x="34" y="1309" text-anchor="end" fill="#FFB000" font-family="ui-monospace, monospace" font-size="11" font-weight="700">HD</text>
+      
+  </g>
+
+  <!-- Outer Chrome-Teardrop Hull + exactly 3 aft nacelles -->
+  <g id="ship-hull-silhouette">
+    <!-- Liquid-chrome outer shell (double-walled) -->
+    <path id="trimaxion-outer-hull" d="M 360.0 124.0 C 369.0 124.3 396.3 122.3 414.0 126.0 C 431.7 129.7 451.3 136.3 466.0 146.0 C 480.7 155.7 491.7 169.0 502.0 184.0 C 512.3 199.0 517.3 211.7 528.0 236.0 C 538.7 260.3 552.0 294.3 566.0 330.0 C 580.0 365.7 599.7 410.0 612.0 450.0 C 624.3 490.0 634.0 531.7 640.0 570.0 C 646.0 608.3 648.0 643.3 648.0 680.0 C 648.0 716.7 644.7 752.5 640.0 790.0 C 635.3 827.5 627.3 866.7 620.0 905.0 C 612.7 943.3 604.0 982.5 596.0 1020.0 C 588.0 1057.5 580.0 1094.2 572.0 1130.0 C 564.0 1165.8 556.7 1203.3 548.0 1235.0 C 539.3 1266.7 530.3 1295.8 520.0 1320.0 C 509.7 1344.2 498.7 1364.3 486.0 1380.0 C 473.3 1395.7 457.7 1405.7 444.0 1414.0 C 430.3 1422.3 418.0 1426.7 404.0 1430.0 C 390.0 1433.3 367.3 1433.3 360.0 1434.0 C 352.7 1433.3 330.0 1433.3 316.0 1430.0 C 302.0 1426.7 289.7 1422.3 276.0 1414.0 C 262.3 1405.7 246.7 1395.7 234.0 1380.0 C 221.3 1364.3 210.3 1344.2 200.0 1320.0 C 189.7 1295.8 180.7 1266.7 172.0 1235.0 C 163.3 1203.3 156.0 1165.8 148.0 1130.0 C 140.0 1094.2 132.0 1057.5 124.0 1020.0 C 116.0 982.5 107.3 943.3 100.0 905.0 C 92.7 866.7 84.7 827.5 80.0 790.0 C 75.3 752.5 72.0 716.7 72.0 680.0 C 72.0 643.3 74.0 608.3 80.0 570.0 C 86.0 531.7 95.7 490.0 108.0 450.0 C 120.3 410.0 140.0 365.7 154.0 330.0 C 168.0 294.3 181.3 260.3 192.0 236.0 C 202.7 211.7 207.7 199.0 218.0 184.0 C 228.3 169.0 239.3 155.7 254.0 146.0 C 268.7 136.3 288.3 129.7 306.0 126.0 C 323.7 122.3 351.0 124.3 360.0 124.0 Z" fill="url(#chromeRim)" stroke="#E8F0FA" stroke-width="1.6" stroke-linejoin="round"/>
+    <!-- Inner hull cavity -->
+    <path id="trimaxion-inner-hull" d="M 360.0 124.0 C 369.0 124.3 396.3 122.3 414.0 126.0 C 431.7 129.7 451.3 136.3 466.0 146.0 C 480.7 155.7 491.7 169.0 502.0 184.0 C 512.3 199.0 517.3 211.7 528.0 236.0 C 538.7 260.3 552.0 294.3 566.0 330.0 C 580.0 365.7 599.7 410.0 612.0 450.0 C 624.3 490.0 634.0 531.7 640.0 570.0 C 646.0 608.3 648.0 643.3 648.0 680.0 C 648.0 716.7 644.7 752.5 640.0 790.0 C 635.3 827.5 627.3 866.7 620.0 905.0 C 612.7 943.3 604.0 982.5 596.0 1020.0 C 588.0 1057.5 580.0 1094.2 572.0 1130.0 C 564.0 1165.8 556.7 1203.3 548.0 1235.0 C 539.3 1266.7 530.3 1295.8 520.0 1320.0 C 509.7 1344.2 498.7 1364.3 486.0 1380.0 C 473.3 1395.7 457.7 1405.7 444.0 1414.0 C 430.3 1422.3 418.0 1426.7 404.0 1430.0 C 390.0 1433.3 367.3 1433.3 360.0 1434.0 C 352.7 1433.3 330.0 1433.3 316.0 1430.0 C 302.0 1426.7 289.7 1422.3 276.0 1414.0 C 262.3 1405.7 246.7 1395.7 234.0 1380.0 C 221.3 1364.3 210.3 1344.2 200.0 1320.0 C 189.7 1295.8 180.7 1266.7 172.0 1235.0 C 163.3 1203.3 156.0 1165.8 148.0 1130.0 C 140.0 1094.2 132.0 1057.5 124.0 1020.0 C 116.0 982.5 107.3 943.3 100.0 905.0 C 92.7 866.7 84.7 827.5 80.0 790.0 C 75.3 752.5 72.0 716.7 72.0 680.0 C 72.0 643.3 74.0 608.3 80.0 570.0 C 86.0 531.7 95.7 490.0 108.0 450.0 C 120.3 410.0 140.0 365.7 154.0 330.0 C 168.0 294.3 181.3 260.3 192.0 236.0 C 202.7 211.7 207.7 199.0 218.0 184.0 C 228.3 169.0 239.3 155.7 254.0 146.0 C 268.7 136.3 288.3 129.7 306.0 126.0 C 323.7 122.3 351.0 124.3 360.0 124.0 Z" fill="url(#innerHull)" stroke="#3B4B61" stroke-width="1.2" transform="translate(360.0 779.0) scale(0.945 0.972) translate(-360.0 -779.0)"/>
+    <!-- Chrome rim inner bevel line -->
+    <path d="M 454.6 150.0 L 463.7 157.9 L 471.2 165.8 L 477.6 173.8 L 483.4 181.7 L 488.7 189.6 L 493.3 197.6 L 497.4 205.5 L 501.1 213.4 L 504.6 221.3 L 508.1 229.2 L 511.5 237.2 L 514.9 245.1 L 518.3 253.0 L 521.5 260.9 L 524.8 268.9 L 528.0 276.8 L 531.1 284.7 L 534.3 292.6 L 537.4 300.6 L 540.6 308.5 L 543.7 316.4 L 546.8 324.4 L 549.9 332.3 L 553.1 340.2 L 556.3 348.1 L 559.5 356.1 L 562.7 364.0 L 566.0 371.9 L 569.2 379.8 L 572.4 387.8 L 575.5 395.7 L 578.6 403.6 L 581.6 411.5 L 584.6 419.4 L 587.5 427.4 L 590.2 435.3 L 592.9 443.2 L 595.4 451.1 L 597.7 459.1 L 600.1 467.0 L 602.3 474.9 L 604.4 482.9 L 606.5 490.8 L 608.5 498.7 L 610.4 506.6 L 612.3 514.5 L 614.1 522.5 L 615.7 530.4 L 617.4 538.3 L 618.9 546.2 L 620.3 554.2 L 621.7 562.1 L 623.0 570.0 L 624.2 578.0 L 625.3 585.9 L 626.3 593.8 L 627.2 601.7 L 628.0 609.6 L 628.6 617.6 L 629.2 625.5 L 629.7 633.4 L 630.2 641.4 L 630.5 649.3 L 630.7 657.2 L 630.9 665.1 L 631.0 673.0 L 631.0 681.0 L 630.9 688.9 L 630.8 696.8 L 630.5 704.8 L 630.2 712.7 L 629.7 720.6 L 629.2 728.5 L 628.6 736.5 L 627.9 744.4 L 627.2 752.3 L 626.4 760.2 L 625.6 768.1 L 624.7 776.1 L 623.7 784.0 L 622.8 791.9 L 621.7 799.9 L 620.6 807.8 L 619.4 815.7 L 618.1 823.6 L 616.8 831.5 L 615.4 839.5 L 614.0 847.4 L 612.5 855.3 L 611.0 863.2 L 609.5 871.2 L 608.0 879.1 L 606.5 887.0 L 604.9 895.0 L 603.4 902.9 L 601.9 910.8 L 600.3 918.7 L 598.7 926.6 L 597.1 934.6 L 595.5 942.5 L 593.9 950.4 L 592.2 958.4 L 590.5 966.3 L 588.8 974.2 L 587.1 982.1 L 585.4 990.0 L 583.7 998.0 L 582.0 1005.9 L 580.3 1013.8 L 578.6 1021.8 L 576.9 1029.7 L 575.2 1037.6 L 573.5 1045.5 L 571.8 1053.5 L 570.1 1061.4 L 568.4 1069.3 L 566.7 1077.2 L 564.9 1085.2 L 563.2 1093.1 L 561.4 1101.0 L 559.7 1108.9 L 557.9 1116.8 L 556.2 1124.8 L 554.4 1132.7 L 552.7 1140.6 L 550.9 1148.5 L 549.2 1156.5 L 547.5 1164.4 L 545.8 1172.3 L 544.1 1180.2 L 542.3 1188.2 L 540.6 1196.1 L 538.8 1204.0 L 536.9 1212.0 L 534.9 1219.9 L 532.9 1227.8 L 530.8 1235.7 L 528.6 1243.7 L 526.4 1251.6 L 524.1 1259.5 L 521.7 1267.4 L 519.2 1275.3 L 516.7 1283.3 L 514.0 1291.2 L 511.2 1299.1 L 508.2 1307.0 L 505.1 1315.0 L 501.7 1322.9 L 498.2 1330.8 L 494.4 1338.8 L 490.4 1346.7 L 486.1 1354.6 L 481.4 1362.5 L 476.1 1370.5 L 470.3 1378.4 L 463.5 1386.3 L 455.2 1394.2 L 445.1 1402.2 L 433.3 1410.1 L 420.0 1418.0" fill="none" stroke="#F1F6FC" stroke-width="1.1" stroke-opacity="0.75"/>
+    <path d="M 265.4 150.0 L 256.3 157.9 L 248.8 165.8 L 242.4 173.8 L 236.6 181.7 L 231.3 189.6 L 226.7 197.6 L 222.6 205.5 L 218.9 213.4 L 215.4 221.3 L 211.9 229.2 L 208.5 237.2 L 205.1 245.1 L 201.7 253.0 L 198.5 260.9 L 195.2 268.9 L 192.0 276.8 L 188.9 284.7 L 185.7 292.6 L 182.6 300.6 L 179.4 308.5 L 176.3 316.4 L 173.2 324.4 L 170.1 332.3 L 166.9 340.2 L 163.7 348.1 L 160.5 356.1 L 157.3 364.0 L 154.0 371.9 L 150.8 379.8 L 147.6 387.8 L 144.5 395.7 L 141.4 403.6 L 138.4 411.5 L 135.4 419.4 L 132.5 427.4 L 129.8 435.3 L 127.1 443.2 L 124.6 451.1 L 122.3 459.1 L 119.9 467.0 L 117.7 474.9 L 115.6 482.9 L 113.5 490.8 L 111.5 498.7 L 109.6 506.6 L 107.7 514.5 L 105.9 522.5 L 104.3 530.4 L 102.6 538.3 L 101.1 546.2 L 99.7 554.2 L 98.3 562.1 L 97.0 570.0 L 95.8 578.0 L 94.7 585.9 L 93.7 593.8 L 92.8 601.7 L 92.0 609.6 L 91.4 617.6 L 90.8 625.5 L 90.3 633.4 L 89.8 641.4 L 89.5 649.3 L 89.3 657.2 L 89.1 665.1 L 89.0 673.0 L 89.0 681.0 L 89.1 688.9 L 89.2 696.8 L 89.5 704.8 L 89.8 712.7 L 90.3 720.6 L 90.8 728.5 L 91.4 736.5 L 92.1 744.4 L 92.8 752.3 L 93.6 760.2 L 94.4 768.1 L 95.3 776.1 L 96.3 784.0 L 97.2 791.9 L 98.3 799.9 L 99.4 807.8 L 100.6 815.7 L 101.9 823.6 L 103.2 831.5 L 104.6 839.5 L 106.0 847.4 L 107.5 855.3 L 109.0 863.2 L 110.5 871.2 L 112.0 879.1 L 113.5 887.0 L 115.1 895.0 L 116.6 902.9 L 118.1 910.8 L 119.7 918.7 L 121.3 926.6 L 122.9 934.6 L 124.5 942.5 L 126.1 950.4 L 127.8 958.4 L 129.5 966.3 L 131.2 974.2 L 132.9 982.1 L 134.6 990.0 L 136.3 998.0 L 138.0 1005.9 L 139.7 1013.8 L 141.4 1021.8 L 143.1 1029.7 L 144.8 1037.6 L 146.5 1045.5 L 148.2 1053.5 L 149.9 1061.4 L 151.6 1069.3 L 153.3 1077.2 L 155.1 1085.2 L 156.8 1093.1 L 158.6 1101.0 L 160.3 1108.9 L 162.1 1116.8 L 163.8 1124.8 L 165.6 1132.7 L 167.3 1140.6 L 169.1 1148.5 L 170.8 1156.5 L 172.5 1164.4 L 174.2 1172.3 L 175.9 1180.2 L 177.7 1188.2 L 179.4 1196.1 L 181.2 1204.0 L 183.1 1212.0 L 185.1 1219.9 L 187.1 1227.8 L 189.2 1235.7 L 191.4 1243.7 L 193.6 1251.6 L 195.9 1259.5 L 198.3 1267.4 L 200.8 1275.3 L 203.3 1283.3 L 206.0 1291.2 L 208.8 1299.1 L 211.8 1307.0 L 214.9 1315.0 L 218.3 1322.9 L 221.8 1330.8 L 225.6 1338.8 L 229.6 1346.7 L 233.9 1354.6 L 238.6 1362.5 L 243.9 1370.5 L 249.7 1378.4 L 256.5 1386.3 L 264.8 1394.2 L 274.9 1402.2 L 286.7 1410.1 L 300.0 1418.0" fill="none" stroke="#C9D6E5" stroke-width="1.1" stroke-opacity="0.6"/>
+    <!-- Specular sheen bands following the teardrop curvature -->
+    <path d="M 234.4 170.0 L 228.6 177.6 L 223.2 185.1 L 218.4 192.7 L 214.2 200.2 L 210.5 207.8 L 207.0 215.4 L 203.7 222.9 L 200.4 230.5 L 197.1 238.1 L 193.9 245.6 L 190.7 253.2 L 187.5 260.8 L 184.5 268.3 L 181.4 275.9 L 178.4 283.4 L 175.4 291.0 L 172.4 298.6 L 169.4 306.1 L 166.4 313.7 L 163.4 321.2 L 160.5 328.8 L 157.5 336.4 L 154.4 343.9 L 151.4 351.5 L 148.3 359.1 L 145.2 366.6 L 142.1 374.2 L 139.0 381.8 L 136.0 389.3 L 133.0 396.9 L 130.1 404.4 L 127.2 412.0 L 124.4 419.6 L 121.6 427.1 L 119.0 434.7 L 116.5 442.2 L 114.1 449.8 L 111.8 457.4 L 109.5 464.9 L 107.4 472.5 L 105.3 480.1 L 103.3 487.6 L 101.4 495.2 L 99.5 502.8 L 97.7 510.3 L 96.0 517.9 L 94.3 525.4 L 92.7 533.0 L 91.2 540.6 L 89.8 548.1 L 88.4 555.7 L 87.1 563.2 L 85.9 570.8 L 84.7 578.4 L 83.7 585.9 L 82.8 593.5 L 81.9 601.1 L 81.1 608.6 L 80.5 616.2 L 79.9 623.8 L 79.4 631.3 L 79.0 638.9 L 78.6 646.4 L 78.4 654.0 L 78.2 661.6 L 78.1 669.1 L 78.0 676.7 L 78.0 684.2 L 78.1 691.8 L 78.3 699.4 L 78.6 706.9 L 78.9 714.5 L 79.4 722.1 L 79.9 729.6 L 80.4 737.2 L 81.1 744.8 L 81.8 752.3 L 82.5 759.9 L 83.3 767.4 L 84.2 775.0 L 85.1 782.6 L 86.0 790.1 L 87.0 797.7 L 88.1 805.2 L 89.2 812.8 L 90.4 820.4 L 91.6 827.9 L 92.9 835.5 L 94.3 843.1 L 95.6 850.6 L 97.0 858.2 L 98.5 865.8 L 99.9 873.3 L 101.4 880.9 L 102.8 888.4 L 104.3 896.0 L 105.7 903.6 L 107.2 911.1 L 108.7 918.7 L 110.2 926.2 L 111.7 933.8 L 113.3 941.4 L 114.8 948.9 L 116.4 956.5 L 118.0 964.1 L 119.6 971.6 L 121.2 979.2 L 122.9 986.8 L 124.5 994.3 L 126.1 1001.9 L 127.7 1009.4 L 129.4 1017.0 L 131.0 1024.6 L 132.6 1032.1 L 134.2 1039.7 L 135.8 1047.2 L 137.5 1054.8 L 139.1 1062.4 L 140.8 1069.9 L 142.4 1077.5 L 144.1 1085.1 L 145.7 1092.6 L 147.4 1100.2 L 149.1 1107.8 L 150.7 1115.3 L 152.4 1122.9 L 154.1 1130.4 L 155.8 1138.0 L 157.4 1145.6 L 159.1 1153.1 L 160.7 1160.7 L 162.3 1168.2 L 163.9 1175.8 L 165.6 1183.4 L 167.3 1190.9 L 169.0 1198.5 L 170.7 1206.1 L 172.5 1213.6 L 174.4 1221.2 L 176.3 1228.8 L 178.4 1236.3 L 180.5 1243.9 L 182.6 1251.4 L 184.8 1259.0 L 187.1 1266.6 L 189.4 1274.1 L 191.8 1281.7 L 194.3 1289.2 L 197.0 1296.8 L 199.7 1304.4 L 202.7 1311.9 L 205.8 1319.5 L 209.1 1327.1 L 212.6 1334.6 L 216.3 1342.2 L 220.2 1349.8 L 224.5 1357.3 L 229.1 1364.9 L 234.3 1372.4 L 240.0 1380.0" fill="none" stroke="url(#sheenBand)" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 485.6 170.0 L 491.4 177.6 L 496.8 185.1 L 501.6 192.7 L 505.8 200.2 L 509.5 207.8 L 513.0 215.4 L 516.3 222.9 L 519.6 230.5 L 522.9 238.1 L 526.1 245.6 L 529.3 253.2 L 532.5 260.8 L 535.5 268.3 L 538.6 275.9 L 541.6 283.4 L 544.6 291.0 L 547.6 298.6 L 550.6 306.1 L 553.6 313.7 L 556.6 321.2 L 559.5 328.8 L 562.5 336.4 L 565.6 343.9 L 568.6 351.5 L 571.7 359.1 L 574.8 366.6 L 577.9 374.2 L 581.0 381.8 L 584.0 389.3 L 587.0 396.9 L 589.9 404.4 L 592.8 412.0 L 595.6 419.6 L 598.4 427.1 L 601.0 434.7 L 603.5 442.2 L 605.9 449.8 L 608.2 457.4 L 610.5 464.9 L 612.6 472.5 L 614.7 480.1 L 616.7 487.6 L 618.6 495.2 L 620.5 502.8 L 622.3 510.3 L 624.0 517.9 L 625.7 525.4 L 627.3 533.0 L 628.8 540.6 L 630.2 548.1 L 631.6 555.7 L 632.9 563.2 L 634.1 570.8 L 635.3 578.4 L 636.3 585.9 L 637.2 593.5 L 638.1 601.1 L 638.9 608.6 L 639.5 616.2 L 640.1 623.8 L 640.6 631.3 L 641.0 638.9 L 641.4 646.4 L 641.6 654.0 L 641.8 661.6 L 641.9 669.1 L 642.0 676.7 L 642.0 684.2 L 641.9 691.8 L 641.7 699.4 L 641.4 706.9 L 641.1 714.5 L 640.6 722.1 L 640.1 729.6 L 639.6 737.2 L 638.9 744.8 L 638.2 752.3 L 637.5 759.9 L 636.7 767.4 L 635.8 775.0 L 634.9 782.6 L 634.0 790.1 L 633.0 797.7 L 631.9 805.2 L 630.8 812.8 L 629.6 820.4 L 628.4 827.9 L 627.1 835.5 L 625.7 843.1 L 624.4 850.6 L 623.0 858.2 L 621.5 865.8 L 620.1 873.3 L 618.6 880.9 L 617.2 888.4 L 615.7 896.0 L 614.3 903.6 L 612.8 911.1 L 611.3 918.7 L 609.8 926.2 L 608.3 933.8 L 606.7 941.4 L 605.2 948.9 L 603.6 956.5 L 602.0 964.1 L 600.4 971.6 L 598.8 979.2 L 597.1 986.8 L 595.5 994.3 L 593.9 1001.9 L 592.3 1009.4 L 590.6 1017.0 L 589.0 1024.6 L 587.4 1032.1 L 585.8 1039.7 L 584.2 1047.2 L 582.5 1054.8 L 580.9 1062.4 L 579.2 1069.9 L 577.6 1077.5 L 575.9 1085.1 L 574.3 1092.6 L 572.6 1100.2 L 570.9 1107.8 L 569.3 1115.3 L 567.6 1122.9 L 565.9 1130.4 L 564.2 1138.0 L 562.6 1145.6 L 560.9 1153.1 L 559.3 1160.7 L 557.7 1168.2 L 556.1 1175.8 L 554.4 1183.4 L 552.7 1190.9 L 551.0 1198.5 L 549.3 1206.1 L 547.5 1213.6 L 545.6 1221.2 L 543.7 1228.8 L 541.6 1236.3 L 539.5 1243.9 L 537.4 1251.4 L 535.2 1259.0 L 532.9 1266.6 L 530.6 1274.1 L 528.2 1281.7 L 525.7 1289.2 L 523.0 1296.8 L 520.3 1304.4 L 517.3 1311.9 L 514.2 1319.5 L 510.9 1327.1 L 507.4 1334.6 L 503.7 1342.2 L 499.8 1349.8 L 495.5 1357.3 L 490.9 1364.9 L 485.7 1372.4 L 480.0 1380.0" fill="none" stroke="url(#sheenBand)" stroke-width="2.2" stroke-linecap="round" stroke-opacity="0.8"/>
+    <path d="M 206.1 230.0 L 203.1 236.8 L 200.2 243.6 L 197.3 250.4 L 194.5 257.2 L 191.7 264.1 L 188.9 270.9 L 186.2 277.7 L 183.5 284.5 L 180.7 291.3 L 178.0 298.1 L 175.4 304.9 L 172.7 311.8 L 170.0 318.6 L 167.3 325.4 L 164.6 332.2 L 161.9 339.0 L 159.2 345.8 L 156.4 352.6 L 153.6 359.4 L 150.8 366.2 L 148.1 373.1 L 145.3 379.9 L 142.6 386.7 L 139.8 393.5 L 137.2 400.3 L 134.5 407.1 L 131.9 413.9 L 129.4 420.8 L 127.0 427.6 L 124.6 434.4 L 122.3 441.2 L 120.1 448.0 L 118.0 454.8 L 116.0 461.6 L 114.0 468.4 L 112.1 475.2 L 110.3 482.1 L 108.5 488.9 L 106.7 495.7 L 105.1 502.5 L 103.4 509.3 L 101.9 516.1 L 100.3 522.9 L 98.9 529.8 L 97.5 536.6 L 96.2 543.4 L 94.9 550.2 L 93.7 557.0 L 92.5 563.8 L 91.4 570.6 L 90.4 577.4 L 89.4 584.2 L 88.6 591.1 L 87.8 597.9 L 87.0 604.7 L 86.4 611.5 L 85.8 618.3 L 85.3 625.1 L 84.8 631.9 L 84.5 638.8 L 84.2 645.6 L 83.9 652.4 L 83.7 659.2 L 83.6 666.0 L 83.5 672.8 L 83.5 679.6 L 83.5 686.4 L 83.6 693.2 L 83.8 700.1 L 84.1 706.9 L 84.4 713.7 L 84.8 720.5 L 85.2 727.3 L 85.7 734.1 L 86.3 740.9 L 86.9 747.8 L 87.5 754.6 L 88.2 761.4 L 88.9 768.2 L 89.7 775.0 L 90.5 781.8 L 91.3 788.6 L 92.2 795.4 L 93.1 802.2 L 94.1 809.1 L 95.2 815.9 L 96.3 822.7 L 97.4 829.5 L 98.6 836.3 L 99.8 843.1 L 101.0 849.9 L 102.3 856.8 L 103.5 863.6 L 104.8 870.4 L 106.1 877.2 L 107.5 884.0 L 108.8 890.8 L 110.1 897.6 L 111.4 904.4 L 112.7 911.2 L 114.0 918.1 L 115.4 924.9 L 116.8 931.7 L 118.2 938.5 L 119.6 945.3 L 121.0 952.1 L 122.4 958.9 L 123.9 965.8 L 125.3 972.6 L 126.8 979.4 L 128.2 986.2 L 129.7 993.0 L 131.2 999.8 L 132.6 1006.6 L 134.1 1013.4 L 135.6 1020.2 L 137.0 1027.1 L 138.5 1033.9 L 139.9 1040.7 L 141.4 1047.5 L 142.9 1054.3 L 144.3 1061.1 L 145.8 1067.9 L 147.3 1074.8 L 148.8 1081.6 L 150.3 1088.4 L 151.8 1095.2 L 153.3 1102.0 L 154.8 1108.8 L 156.3 1115.6 L 157.8 1122.4 L 159.3 1129.2 L 160.8 1136.1 L 162.3 1142.9 L 163.8 1149.7 L 165.3 1156.5 L 166.7 1163.3 L 168.2 1170.1 L 169.7 1176.9 L 171.2 1183.8 L 172.7 1190.6 L 174.2 1197.4 L 175.8 1204.2 L 177.4 1211.0 L 179.0 1217.8 L 180.8 1224.6 L 182.5 1231.4 L 184.4 1238.2 L 186.3 1245.1 L 188.2 1251.9 L 190.2 1258.7 L 192.2 1265.5 L 194.3 1272.3 L 196.5 1279.1 L 198.7 1285.9 L 201.0 1292.8 L 203.5 1299.6 L 206.0 1306.4 L 208.7 1313.2 L 211.5 1320.0" fill="none" stroke="#FFFFFF" stroke-width="0.9" stroke-opacity="0.45"/>
+    <path d="M 513.9 230.0 L 516.9 236.8 L 519.8 243.6 L 522.7 250.4 L 525.5 257.2 L 528.3 264.1 L 531.1 270.9 L 533.8 277.7 L 536.5 284.5 L 539.3 291.3 L 542.0 298.1 L 544.6 304.9 L 547.3 311.8 L 550.0 318.6 L 552.7 325.4 L 555.4 332.2 L 558.1 339.0 L 560.8 345.8 L 563.6 352.6 L 566.4 359.4 L 569.2 366.2 L 571.9 373.1 L 574.7 379.9 L 577.4 386.7 L 580.2 393.5 L 582.8 400.3 L 585.5 407.1 L 588.1 413.9 L 590.6 420.8 L 593.0 427.6 L 595.4 434.4 L 597.7 441.2 L 599.9 448.0 L 602.0 454.8 L 604.0 461.6 L 606.0 468.4 L 607.9 475.2 L 609.7 482.1 L 611.5 488.9 L 613.3 495.7 L 614.9 502.5 L 616.6 509.3 L 618.1 516.1 L 619.7 522.9 L 621.1 529.8 L 622.5 536.6 L 623.8 543.4 L 625.1 550.2 L 626.3 557.0 L 627.5 563.8 L 628.6 570.6 L 629.6 577.4 L 630.6 584.2 L 631.4 591.1 L 632.2 597.9 L 633.0 604.7 L 633.6 611.5 L 634.2 618.3 L 634.7 625.1 L 635.2 631.9 L 635.5 638.8 L 635.8 645.6 L 636.1 652.4 L 636.3 659.2 L 636.4 666.0 L 636.5 672.8 L 636.5 679.6 L 636.5 686.4 L 636.4 693.2 L 636.2 700.1 L 635.9 706.9 L 635.6 713.7 L 635.2 720.5 L 634.8 727.3 L 634.3 734.1 L 633.7 740.9 L 633.1 747.8 L 632.5 754.6 L 631.8 761.4 L 631.1 768.2 L 630.3 775.0 L 629.5 781.8 L 628.7 788.6 L 627.8 795.4 L 626.9 802.2 L 625.9 809.1 L 624.8 815.9 L 623.7 822.7 L 622.6 829.5 L 621.4 836.3 L 620.2 843.1 L 619.0 849.9 L 617.7 856.8 L 616.5 863.6 L 615.2 870.4 L 613.9 877.2 L 612.5 884.0 L 611.2 890.8 L 609.9 897.6 L 608.6 904.4 L 607.3 911.2 L 606.0 918.1 L 604.6 924.9 L 603.2 931.7 L 601.8 938.5 L 600.4 945.3 L 599.0 952.1 L 597.6 958.9 L 596.1 965.8 L 594.7 972.6 L 593.2 979.4 L 591.8 986.2 L 590.3 993.0 L 588.8 999.8 L 587.4 1006.6 L 585.9 1013.4 L 584.4 1020.2 L 583.0 1027.1 L 581.5 1033.9 L 580.1 1040.7 L 578.6 1047.5 L 577.1 1054.3 L 575.7 1061.1 L 574.2 1067.9 L 572.7 1074.8 L 571.2 1081.6 L 569.7 1088.4 L 568.2 1095.2 L 566.7 1102.0 L 565.2 1108.8 L 563.7 1115.6 L 562.2 1122.4 L 560.7 1129.2 L 559.2 1136.1 L 557.7 1142.9 L 556.2 1149.7 L 554.7 1156.5 L 553.3 1163.3 L 551.8 1170.1 L 550.3 1176.9 L 548.8 1183.8 L 547.3 1190.6 L 545.8 1197.4 L 544.2 1204.2 L 542.6 1211.0 L 541.0 1217.8 L 539.2 1224.6 L 537.5 1231.4 L 535.6 1238.2 L 533.7 1245.1 L 531.8 1251.9 L 529.8 1258.7 L 527.8 1265.5 L 525.7 1272.3 L 523.5 1279.1 L 521.3 1285.9 L 519.0 1292.8 L 516.5 1299.6 L 514.0 1306.4 L 511.3 1313.2 L 508.5 1320.0" fill="none" stroke="#FFFFFF" stroke-width="0.8" stroke-opacity="0.35"/>
+    <!-- Longitudinal hull seam ribs + chrome panel seams at deck bulkheads -->
+    <line x1="538.2" y1="300" x2="553.2" y2="300" stroke="#5E7189" stroke-width="1.1"/><line x1="166.8" y1="300" x2="181.8" y2="300" stroke="#5E7189" stroke-width="1.1"/><line x1="594.4" y1="445" x2="609.4" y2="445" stroke="#5E7189" stroke-width="1.1"/><line x1="110.6" y1="445" x2="125.6" y2="445" stroke="#5E7189" stroke-width="1.1"/><line x1="628.0" y1="600" x2="643.0" y2="600" stroke="#5E7189" stroke-width="1.1"/><line x1="77.0" y1="600" x2="92.0" y2="600" stroke="#5E7189" stroke-width="1.1"/><line x1="628.4" y1="750" x2="643.4" y2="750" stroke="#5E7189" stroke-width="1.1"/><line x1="76.6" y1="750" x2="91.6" y2="750" stroke="#5E7189" stroke-width="1.1"/><line x1="605.0" y1="900" x2="620.0" y2="900" stroke="#5E7189" stroke-width="1.1"/><line x1="100.0" y1="900" x2="115.0" y2="900" stroke="#5E7189" stroke-width="1.1"/><line x1="573.6" y1="1050" x2="588.6" y2="1050" stroke="#5E7189" stroke-width="1.1"/><line x1="131.4" y1="1050" x2="146.4" y2="1050" stroke="#5E7189" stroke-width="1.1"/><line x1="538.3" y1="1210" x2="553.3" y2="1210" stroke="#5E7189" stroke-width="1.1"/><line x1="166.7" y1="1210" x2="181.7" y2="1210" stroke="#5E7189" stroke-width="1.1"/>
+    <!-- Nose sensor dome ring (Deck 1 sweeping nose) -->
+    <path d="M 302.0 160 Q 360.0 138 418.0 160" fill="none" stroke="#9CC8EE" stroke-width="1.4" stroke-opacity="0.55"/>
+  </g>
+
+  <!-- Deck Compartments (Interactive Hit Targets) -->
+  <g id="msd-decks">
+    
+      <g id="deck-1" class="msd-deck-hit" data-deck="deck-1" data-state="working" tabindex="0" role="button" aria-label="DECK 01 MAIN BRIDGE" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 471.6 170.0 L 475.3 174.6 L 478.7 179.3 L 482.0 183.9 L 485.0 188.6 L 487.9 193.2 L 490.5 197.9 L 492.9 202.5 L 495.2 207.1 L 497.3 211.8 L 499.4 216.4 L 501.5 221.1 L 503.5 225.7 L 505.5 230.4 L 507.6 235.0 L 509.6 239.6 L 511.6 244.3 L 513.5 248.9 L 515.5 253.6 L 517.4 258.2 L 519.3 262.9 L 521.2 267.5 L 523.1 272.1 L 525.0 276.8 L 526.8 281.4 L 528.7 286.1 L 530.5 290.7 L 532.4 295.4 L 534.2 300.0 L 185.8 300.0 L 187.6 295.4 L 189.5 290.7 L 191.3 286.1 L 193.2 281.4 L 195.0 276.8 L 196.9 272.1 L 198.8 267.5 L 200.7 262.9 L 202.6 258.2 L 204.5 253.6 L 206.5 248.9 L 208.4 244.3 L 210.4 239.6 L 212.4 235.0 L 214.5 230.4 L 216.5 225.7 L 218.5 221.1 L 220.6 216.4 L 222.7 211.8 L 224.8 207.1 L 227.1 202.5 L 229.5 197.9 L 232.1 193.2 L 235.0 188.6 L 238.0 183.9 L 241.3 179.3 L 244.7 174.6 L 248.4 170.0 Z" fill="url(#deckFill)" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 251.0 178 Q 360.0 174 469.0 178" fill="none" stroke="#38BDF8" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 196.2 293 Q 360.0 297 523.8 293" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- Bridge panoramic dome &amp; 3 amphitheater tiers -->
+      <path d="M 268 206 Q 360 148 452 206" fill="none" stroke="#38BDF8" stroke-width="2" stroke-opacity="0.75"/>
+      <path d="M 300 206 Q 360 164 420 206" fill="none" stroke="#38BDF8" stroke-width="1" stroke-dasharray="4 4" stroke-opacity="0.5"/>
+      <rect x="312" y="210" width="96" height="22" rx="3" fill="#0B2239" stroke="#38BDF8" stroke-width="1.4"/>
+      <line x1="322" y1="221" x2="398" y2="221" stroke="#7DD3FC" stroke-width="1.5" stroke-dasharray="10 4"/>
+      <!-- 3 stepped amphitheater console rows -->
+      <rect x="268" y="244" width="184" height="10" rx="2" fill="#172A40" stroke="#38BDF8" stroke-width="1"/>
+      <rect x="250" y="261" width="220" height="10" rx="2" fill="#172A40" stroke="#C98A2A" stroke-width="1"/>
+      <rect x="236" y="278" width="248" height="10" rx="2" fill="#172A40" stroke="#38BDF8" stroke-width="1"/>
+      <circle cx="360" cy="258" r="9" fill="#38BDF8" fill-opacity="0.25" stroke="#7DD3FC" stroke-width="1.5"/>
+      <circle cx="360" cy="258" r="3.5" fill="#E0F2FE"/>
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="532.6,235.0 682,235.0 702,235.0" fill="none" stroke="#38BDF8" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="532.6" cy="235.0" r="3.5" fill="#38BDF8"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="180" width="466" height="110" rx="8" fill="#0E1729" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="180" width="9" height="110" rx="3" fill="#38BDF8"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="192" width="44" height="24" rx="4" fill="#38BDF8" fill-opacity="0.18" stroke="#38BDF8" stroke-width="1"/>
+        <text x="746" y="208" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D1</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="209" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">MAIN BRIDGE</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="236" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">3D Amphitheater · 18 KSP Crew · Plasma Core · Alert Klaxons</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-1" class="msd-pulse" data-state="working">
+          <rect x="1062" y="191" width="94" height="24" rx="12" fill="#28F5A0" fill-opacity="0.16" stroke="#28F5A0" stroke-width="1.2"/>
+          <circle cx="1078" cy="203" r="8" fill="#28F5A0" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="203" r="4.2" fill="#28F5A0" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="207" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">WORKING</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(227.4, 235.0)">
+          <circle cx="0" cy="0" r="10" fill="#28F5A0" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#28F5A0" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-2" class="msd-deck-hit" data-deck="deck-2" data-state="waiting" tabindex="0" role="button" aria-label="DECK 02 READY ROOM" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 540.1 315.0 L 541.9 319.6 L 543.8 324.3 L 545.6 328.9 L 547.4 333.6 L 549.3 338.2 L 551.1 342.9 L 553.0 347.5 L 554.9 352.1 L 556.8 356.8 L 558.7 361.4 L 560.6 366.1 L 562.5 370.7 L 564.4 375.4 L 566.3 380.0 L 568.1 384.6 L 570.0 389.3 L 571.8 393.9 L 573.7 398.6 L 575.5 403.2 L 577.3 407.9 L 579.0 412.5 L 580.7 417.1 L 582.5 421.8 L 584.1 426.4 L 585.8 431.1 L 587.4 435.7 L 588.9 440.4 L 590.4 445.0 L 129.6 445.0 L 131.1 440.4 L 132.6 435.7 L 134.2 431.1 L 135.9 426.4 L 137.5 421.8 L 139.3 417.1 L 141.0 412.5 L 142.7 407.9 L 144.5 403.2 L 146.3 398.6 L 148.2 393.9 L 150.0 389.3 L 151.9 384.6 L 153.7 380.0 L 155.6 375.4 L 157.5 370.7 L 159.4 366.1 L 161.3 361.4 L 163.2 356.8 L 165.1 352.1 L 167.0 347.5 L 168.9 342.9 L 170.7 338.2 L 172.6 333.6 L 174.4 328.9 L 176.2 324.3 L 178.1 319.6 L 179.9 315.0 Z" fill="url(#deckFill)" stroke="#F59E0B" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 185.1 323 Q 360.0 319 534.9 323" fill="none" stroke="#F59E0B" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 139.5 438 Q 360.0 442 580.5 438" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- Ready Room: Holo Project Board Table + Visual Proof Lightbox -->
+      <rect x="274" y="352" width="172" height="56" rx="5" fill="#1A1710" stroke="#F59E0B" stroke-width="1.3" stroke-opacity="0.8"/>
+      <rect x="290" y="364" width="38" height="32" rx="2" fill="#F59E0B" fill-opacity="0.18" stroke="#FCD34D" stroke-width="1"/>
+      <rect x="338" y="364" width="44" height="32" rx="2" fill="#F59E0B" fill-opacity="0.24" stroke="#FCD34D" stroke-width="1"/>
+      <rect x="392" y="364" width="38" height="32" rx="2" fill="#28F5A0" fill-opacity="0.16" stroke="#28F5A0" stroke-width="1"/>
+      <rect x="472" y="354" width="54" height="52" rx="3" fill="#131B2B" stroke="#F59E0B" stroke-width="1.2"/>
+      <line x1="480" y1="370" x2="518" y2="370" stroke="#FCD34D" stroke-width="2"/>
+      <line x1="480" y1="382" x2="510" y2="382" stroke="#94A3B8" stroke-width="1.5"/>
+      <line x1="480" y1="392" x2="514" y2="392" stroke="#94A3B8" stroke-width="1.5"/>
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="591.3,380.0 682,380.0 702,380.0" fill="none" stroke="#F59E0B" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="591.3" cy="380.0" r="3.5" fill="#F59E0B"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="325" width="466" height="110" rx="8" fill="#0E1729" stroke="#F59E0B" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="325" width="9" height="110" rx="3" fill="#F59E0B"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="337" width="44" height="24" rx="4" fill="#F59E0B" fill-opacity="0.18" stroke="#F59E0B" stroke-width="1"/>
+        <text x="746" y="353" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D2</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="354" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">READY ROOM</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="381" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">Live Project Board · Attention Queue · Spend-Gate · Proof Lightbox</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-2" class="msd-pulse" data-state="waiting">
+          <rect x="1062" y="336" width="94" height="24" rx="12" fill="#FFB020" fill-opacity="0.16" stroke="#FFB020" stroke-width="1.2"/>
+          <circle cx="1078" cy="348" r="8" fill="#FFB020" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="348" r="4.2" fill="#FFB020" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="352" fill="#FFB020" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">WAITING</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(168.7, 380.0)">
+          <circle cx="0" cy="0" r="10" fill="#FFB020" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FFB020" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-3" class="msd-deck-hit" data-deck="deck-3" data-state="working" tabindex="0" role="button" aria-label="DECK 03 ENGINEERING" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 595.0 460.0 L 596.5 465.0 L 597.9 470.0 L 599.3 475.0 L 600.7 480.0 L 602.0 485.0 L 603.3 490.0 L 604.6 495.0 L 605.8 500.0 L 607.0 505.0 L 608.2 510.0 L 609.4 515.0 L 610.5 520.0 L 611.6 525.0 L 612.7 530.0 L 613.7 535.0 L 614.7 540.0 L 615.7 545.0 L 616.6 550.0 L 617.5 555.0 L 618.4 560.0 L 619.2 565.0 L 620.0 570.0 L 620.8 575.0 L 621.5 580.0 L 622.2 585.0 L 622.8 590.0 L 623.4 595.0 L 624.0 600.0 L 96.0 600.0 L 96.6 595.0 L 97.2 590.0 L 97.8 585.0 L 98.5 580.0 L 99.2 575.0 L 100.0 570.0 L 100.8 565.0 L 101.6 560.0 L 102.5 555.0 L 103.4 550.0 L 104.3 545.0 L 105.3 540.0 L 106.3 535.0 L 107.3 530.0 L 108.4 525.0 L 109.5 520.0 L 110.6 515.0 L 111.8 510.0 L 113.0 505.0 L 114.2 500.0 L 115.4 495.0 L 116.7 490.0 L 118.0 485.0 L 119.3 480.0 L 120.7 475.0 L 122.1 470.0 L 123.5 465.0 L 125.0 460.0 Z" fill="url(#deckFill)" stroke="#28F5A0" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 130.9 468 Q 360.0 464 589.1 468" fill="none" stroke="#28F5A0" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 104.7 593 Q 360.0 597 615.3 593" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- Engineering: Dual-PC Health Racks + Local Refinery + Plasma Core -->
+      <rect x="150" y="494" width="78" height="72" rx="4" fill="#0F201B" stroke="#28F5A0" stroke-width="1.3"/>
+      <line x1="162" y1="510" x2="216" y2="510" stroke="#28F5A0" stroke-width="3"/>
+      <line x1="162" y1="524" x2="206" y2="524" stroke="#38BDF8" stroke-width="3"/>
+      <line x1="162" y1="538" x2="212" y2="538" stroke="#28F5A0" stroke-width="3"/>
+      <line x1="162" y1="552" x2="200" y2="552" stroke="#FFB020" stroke-width="3"/>
+      <!-- Local Refinery Chamber -->
+      <rect x="292" y="496" width="142" height="68" rx="6" fill="#0D1F1D" stroke="#28F5A0" stroke-width="1.5"/>
+      <circle cx="336" cy="530" r="18" fill="#28F5A0" fill-opacity="0.16" stroke="#28F5A0" stroke-width="1.8"/>
+      <circle cx="336" cy="530" r="7" fill="#28F5A0"/>
+      <rect x="372" y="510" width="48" height="40" rx="3" fill="#112925" stroke="#5EEAD4" stroke-width="1.2"/>
+      <path d="M 378 538 L 388 522 L 398 534 L 412 518" fill="none" stroke="#28F5A0" stroke-width="2"/>
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="637.7,530.0 682,530.0 702,530.0" fill="none" stroke="#28F5A0" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="637.7" cy="530.0" r="3.5" fill="#28F5A0"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="470" width="466" height="120" rx="8" fill="#0E1729" stroke="#28F5A0" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="470" width="9" height="120" rx="3" fill="#28F5A0"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="482" width="44" height="24" rx="4" fill="#28F5A0" fill-opacity="0.18" stroke="#28F5A0" stroke-width="1"/>
+        <text x="746" y="498" text-anchor="middle" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D3</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="499" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">ENGINEERING</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="526" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">Dual-PC Health · Local Refinery · Token Scoreboard · Trigger Feed</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-3" class="msd-pulse" data-state="working">
+          <rect x="1062" y="481" width="94" height="24" rx="12" fill="#28F5A0" fill-opacity="0.16" stroke="#28F5A0" stroke-width="1.2"/>
+          <circle cx="1078" cy="493" r="8" fill="#28F5A0" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="493" r="4.2" fill="#28F5A0" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="497" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">WORKING</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(122.3, 530.0)">
+          <circle cx="0" cy="0" r="10" fill="#28F5A0" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#28F5A0" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-4" class="msd-deck-hit" data-deck="deck-4" data-state="idle" tabindex="0" role="button" aria-label="DECK 04 CREW &amp; COMPUTER" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 625.4 615.0 L 625.8 619.8 L 626.2 624.6 L 626.5 629.5 L 626.8 634.3 L 627.0 639.1 L 627.3 643.9 L 627.5 648.8 L 627.6 653.6 L 627.7 658.4 L 627.9 663.2 L 627.9 668.0 L 628.0 672.9 L 628.0 677.7 L 628.0 682.5 L 628.0 687.3 L 627.9 692.1 L 627.8 697.0 L 627.6 701.8 L 627.4 706.6 L 627.2 711.4 L 627.0 716.2 L 626.7 721.1 L 626.4 725.9 L 626.0 730.7 L 625.7 735.5 L 625.3 740.4 L 624.9 745.2 L 624.4 750.0 L 95.6 750.0 L 95.1 745.2 L 94.7 740.4 L 94.3 735.5 L 94.0 730.7 L 93.6 725.9 L 93.3 721.1 L 93.0 716.2 L 92.8 711.4 L 92.6 706.6 L 92.4 701.8 L 92.2 697.0 L 92.1 692.1 L 92.0 687.3 L 92.0 682.5 L 92.0 677.7 L 92.0 672.9 L 92.1 668.0 L 92.1 663.2 L 92.3 658.4 L 92.4 653.6 L 92.5 648.8 L 92.7 643.9 L 93.0 639.1 L 93.2 634.3 L 93.5 629.5 L 93.8 624.6 L 94.2 619.8 L 94.6 615.0 Z" fill="url(#deckFill)" stroke="#A78BFA" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 102.0 623 Q 360.0 619 618.0 623" fill="none" stroke="#A78BFA" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 103.0 743 Q 360.0 747 617.0 743" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- Crew &amp; Computer: Bot Forge + Memory Crystal Column -->
+      <rect x="266" y="650.5" width="92" height="64" rx="5" fill="#1A152C" stroke="#A78BFA" stroke-width="1.4"/>
+      <polygon points="312,662.5 332,682.5 312,702.5 292,682.5" fill="#A78BFA" fill-opacity="0.25" stroke="#C4B5FD" stroke-width="1.5"/>
+      <!-- Memory Crystal Column -->
+      <rect x="378" y="646.5" width="32" height="72" rx="4" fill="#231942" stroke="#C4B5FD" stroke-width="1.5"/>
+      <line x1="384" y1="660.5" x2="404" y2="660.5" stroke="#A78BFA" stroke-width="3"/>
+      <line x1="384" y1="674.5" x2="404" y2="674.5" stroke="#38BDF8" stroke-width="3"/>
+      <line x1="384" y1="688.5" x2="404" y2="688.5" stroke="#A78BFA" stroke-width="3"/>
+      <line x1="384" y1="702.5" x2="404" y2="702.5" stroke="#28F5A0" stroke-width="3"/>
+      <!-- Compliance matrix grid -->
+      <rect x="428" y="654.5" width="72" height="56" rx="3" fill="#141828" stroke="#A78BFA" stroke-width="1.1"/>
+      <g fill="#A78BFA" fill-opacity="0.55">
+        <rect x="436" y="662.5" width="12" height="10" rx="1"/>
+        <rect x="454" y="662.5" width="12" height="10" rx="1"/>
+        <rect x="472" y="662.5" width="20" height="10" rx="1"/>
+        <rect x="436" y="678.5" width="20" height="10" rx="1"/>
+        <rect x="462" y="678.5" width="30" height="10" rx="1"/>
+        <rect x="436" y="694.5" width="56" height="8" rx="1" fill="#28F5A0"/>
+      </g>
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="653.0,682.5 682,682.5 702,682.5" fill="none" stroke="#A78BFA" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="653.0" cy="682.5" r="3.5" fill="#A78BFA"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="625" width="466" height="115" rx="8" fill="#0E1729" stroke="#A78BFA" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="625" width="9" height="115" rx="3" fill="#A78BFA"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="637" width="44" height="24" rx="4" fill="#A78BFA" fill-opacity="0.18" stroke="#A78BFA" stroke-width="1"/>
+        <text x="746" y="653" text-anchor="middle" fill="#A78BFA" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D4</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="654" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">CREW &amp; COMPUTER</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="681" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">Guided Bot Forge · Compliance Matrix · Memory Queue · Bloat Meter</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-4" class="msd-pulse" data-state="idle">
+          <rect x="1062" y="636" width="94" height="24" rx="12" fill="#64748B" fill-opacity="0.16" stroke="#64748B" stroke-width="1.2"/>
+          <circle cx="1078" cy="648" r="8" fill="#64748B" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="648" r="4.2" fill="#64748B" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="652" fill="#64748B" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">IDLE</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(107.0, 682.5)">
+          <circle cx="0" cy="0" r="10" fill="#64748B" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#64748B" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-5" class="msd-deck-hit" data-deck="deck-5" data-state="alert" tabindex="0" role="button" aria-label="DECK 05 TACTICAL" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 622.9 765.0 L 622.4 769.8 L 621.8 774.6 L 621.3 779.5 L 620.7 784.3 L 620.1 789.1 L 619.5 793.9 L 618.9 798.8 L 618.2 803.6 L 617.5 808.4 L 616.7 813.2 L 616.0 818.0 L 615.2 822.9 L 614.4 827.7 L 613.6 832.5 L 612.8 837.3 L 611.9 842.1 L 611.0 847.0 L 610.2 851.8 L 609.3 856.6 L 608.4 861.4 L 607.5 866.2 L 606.5 871.1 L 605.6 875.9 L 604.7 880.7 L 603.8 885.5 L 602.8 890.4 L 601.9 895.2 L 601.0 900.0 L 119.0 900.0 L 118.1 895.2 L 117.2 890.4 L 116.2 885.5 L 115.3 880.7 L 114.4 875.9 L 113.5 871.1 L 112.5 866.2 L 111.6 861.4 L 110.7 856.6 L 109.8 851.8 L 109.0 847.0 L 108.1 842.1 L 107.2 837.3 L 106.4 832.5 L 105.6 827.7 L 104.8 822.9 L 104.0 818.0 L 103.3 813.2 L 102.5 808.4 L 101.8 803.6 L 101.1 798.8 L 100.5 793.9 L 99.9 789.1 L 99.3 784.3 L 98.7 779.5 L 98.2 774.6 L 97.6 769.8 L 97.1 765.0 Z" fill="url(#deckFill)" stroke="#FF4D5E" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 105.9 773 Q 360.0 769 614.1 773" fill="none" stroke="#FF4D5E" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 125.9 893 Q 360.0 897 594.1 893" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- Tactical: Shield Grid + Guarded STOP ALL Kill Switch -->
+      <path d="M 270 806.5 L 312 796.5 L 354 806.5 L 354 840.5 Q 312 868.5 270 840.5 Z" fill="#2B1219" stroke="#FF4D5E" stroke-width="1.6"/>
+      <path d="M 312 812.5 L 312 850.5 M 292 828.5 L 332 828.5" stroke="#FDA4AF" stroke-width="1.6"/>
+      <!-- Guarded STOP ALL switch bezel -->
+      <rect x="376" y="804.5" width="100" height="56" rx="5" fill="#291016" stroke="#FF4D5E" stroke-width="1.8"/>
+      <rect x="386" y="816.5" width="80" height="32" rx="4" fill="#DC2626" stroke="#FCA5A5" stroke-width="1.4"/>
+      <text x="426" y="837.5" text-anchor="middle" fill="#FFFFFF" font-family="'Segoe UI', system-ui, sans-serif" font-size="11" font-weight="800" letter-spacing="1">STOP ALL</text>
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="638.6,832.5 682,832.5 702,832.5" fill="none" stroke="#FF4D5E" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="638.6" cy="832.5" r="3.5" fill="#FF4D5E"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="775" width="466" height="115" rx="8" fill="#0E1729" stroke="#FF4D5E" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="775" width="9" height="115" rx="3" fill="#FF4D5E"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="787" width="44" height="24" rx="4" fill="#FF4D5E" fill-opacity="0.18" stroke="#FF4D5E" stroke-width="1"/>
+        <text x="746" y="803" text-anchor="middle" fill="#FF4D5E" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D5</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="804" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">TACTICAL</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="831" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">Global Kill Switch (STOP ALL) · Security Ledger · OPSEC Gate</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-5" class="msd-pulse" data-state="alert">
+          <rect x="1062" y="786" width="94" height="24" rx="12" fill="#FF3B4E" fill-opacity="0.16" stroke="#FF3B4E" stroke-width="1.2"/>
+          <circle cx="1078" cy="798" r="8" fill="#FF3B4E" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="798" r="4.2" fill="#FF3B4E" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="802" fill="#FF3B4E" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">ALERT</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(121.4, 832.5)">
+          <circle cx="0" cy="0" r="10" fill="#FF3B4E" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FF3B4E" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-6" class="msd-deck-hit" data-deck="deck-6" data-state="working" tabindex="0" role="button" aria-label="DECK 06 ENVIRONMENTAL &amp; COMMS" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 598.1 915.0 L 597.1 919.8 L 596.1 924.6 L 595.2 929.5 L 594.2 934.3 L 593.2 939.1 L 592.2 943.9 L 591.2 948.8 L 590.2 953.6 L 589.2 958.4 L 588.2 963.2 L 587.1 968.0 L 586.1 972.9 L 585.1 977.7 L 584.0 982.5 L 583.0 987.3 L 582.0 992.1 L 580.9 997.0 L 579.9 1001.8 L 578.9 1006.6 L 577.8 1011.4 L 576.8 1016.2 L 575.8 1021.1 L 574.7 1025.9 L 573.7 1030.7 L 572.7 1035.5 L 571.6 1040.4 L 570.6 1045.2 L 569.6 1050.0 L 150.4 1050.0 L 149.4 1045.2 L 148.4 1040.4 L 147.3 1035.5 L 146.3 1030.7 L 145.3 1025.9 L 144.2 1021.1 L 143.2 1016.2 L 142.2 1011.4 L 141.1 1006.6 L 140.1 1001.8 L 139.1 997.0 L 138.0 992.1 L 137.0 987.3 L 136.0 982.5 L 134.9 977.7 L 133.9 972.9 L 132.9 968.0 L 131.8 963.2 L 130.8 958.4 L 129.8 953.6 L 128.8 948.8 L 127.8 943.9 L 126.8 939.1 L 125.8 934.3 L 124.8 929.5 L 123.9 924.6 L 122.9 919.8 L 121.9 915.0 Z" fill="url(#deckFill)" stroke="#2DD4BF" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 131.3 923 Q 360.0 919 588.7 923" fill="none" stroke="#2DD4BF" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 157.1 1043 Q 360.0 1047 562.9 1043" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- Environmental &amp; Comms: 12 NASA Air-Quality Dials (2x6 mini cluster) + Comms Dish -->
+      <rect x="258" y="948.5" width="136" height="68" rx="4" fill="#0F2024" stroke="#2DD4BF" stroke-width="1.3"/>
+      
+        <circle cx="274" cy="968.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="274" y1="968.5" x2="278" y2="964.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="274" cy="996.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="274" y1="996.5" x2="278" y2="992.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="295" cy="968.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="295" y1="968.5" x2="299" y2="964.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="295" cy="996.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="295" y1="996.5" x2="299" y2="992.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="316" cy="968.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="316" y1="968.5" x2="320" y2="964.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="316" cy="996.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="316" y1="996.5" x2="320" y2="992.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="337" cy="968.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="337" y1="968.5" x2="341" y2="964.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="337" cy="996.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="337" y1="996.5" x2="341" y2="992.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="358" cy="968.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="358" y1="968.5" x2="362" y2="964.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="358" cy="996.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="358" y1="996.5" x2="362" y2="992.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="379" cy="968.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="379" y1="968.5" x2="383" y2="964.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+        <circle cx="379" cy="996.5" r="8" fill="#0B1320" stroke="#2DD4BF" stroke-width="1.2"/>
+        <line x1="379" y1="996.5" x2="383" y2="992.5" stroke="#28F5A0" stroke-width="1.4"/>
+      
+      <!-- Whole-house comms wave -->
+      <rect x="410" y="950.5" width="92" height="64" rx="4" fill="#0D1D24" stroke="#2DD4BF" stroke-width="1.2"/>
+      <path d="M 428 996.5 Q 456 958.5 484 996.5" fill="none" stroke="#2DD4BF" stroke-width="2"/>
+      <path d="M 438 996.5 Q 456 974.5 474 996.5" fill="none" stroke="#5EEAD4" stroke-width="1.5"/>
+      <circle cx="456" cy="996.5" r="4.5" fill="#2DD4BF"/>
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="609.0,982.5 682,982.5 702,982.5" fill="none" stroke="#2DD4BF" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="609.0" cy="982.5" r="3.5" fill="#2DD4BF"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="925" width="466" height="115" rx="8" fill="#0E1729" stroke="#2DD4BF" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="925" width="9" height="115" rx="3" fill="#2DD4BF"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="937" width="44" height="24" rx="4" fill="#2DD4BF" fill-opacity="0.18" stroke="#2DD4BF" stroke-width="1"/>
+        <text x="746" y="953" text-anchor="middle" fill="#2DD4BF" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D6</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="954" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">ENVIRONMENTAL &amp; COMMS</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="981" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">12 NASA Air-Quality Dials · Whole-House Comms · AV &amp; Cam Triage</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-6" class="msd-pulse" data-state="working">
+          <rect x="1062" y="936" width="94" height="24" rx="12" fill="#28F5A0" fill-opacity="0.16" stroke="#28F5A0" stroke-width="1.2"/>
+          <circle cx="1078" cy="948" r="8" fill="#28F5A0" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="948" r="4.2" fill="#28F5A0" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="952" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">WORKING</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(151.0, 982.5)">
+          <circle cx="0" cy="0" r="10" fill="#28F5A0" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#28F5A0" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-7" class="msd-deck-hit" data-deck="deck-7" data-state="idle" tabindex="0" role="button" aria-label="DECK 07 SPECIALTY BAYS" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 566.3 1065.0 L 565.2 1070.2 L 564.1 1075.4 L 562.9 1080.5 L 561.8 1085.7 L 560.7 1090.9 L 559.5 1096.1 L 558.4 1101.2 L 557.2 1106.4 L 556.1 1111.6 L 554.9 1116.8 L 553.8 1122.0 L 552.6 1127.1 L 551.5 1132.3 L 550.3 1137.5 L 549.2 1142.7 L 548.1 1147.9 L 547.0 1153.0 L 545.8 1158.2 L 544.7 1163.4 L 543.6 1168.6 L 542.5 1173.8 L 541.4 1178.9 L 540.2 1184.1 L 539.1 1189.3 L 537.9 1194.5 L 536.8 1199.6 L 535.6 1204.8 L 534.3 1210.0 L 185.7 1210.0 L 184.4 1204.8 L 183.2 1199.6 L 182.1 1194.5 L 180.9 1189.3 L 179.8 1184.1 L 178.6 1178.9 L 177.5 1173.8 L 176.4 1168.6 L 175.3 1163.4 L 174.2 1158.2 L 173.0 1153.0 L 171.9 1147.9 L 170.8 1142.7 L 169.7 1137.5 L 168.5 1132.3 L 167.4 1127.1 L 166.2 1122.0 L 165.1 1116.8 L 163.9 1111.6 L 162.8 1106.4 L 161.6 1101.2 L 160.5 1096.1 L 159.3 1090.9 L 158.2 1085.7 L 157.1 1080.5 L 155.9 1075.4 L 154.8 1070.2 L 153.7 1065.0 Z" fill="url(#deckFill)" stroke="#60A5FA" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 163.2 1073 Q 360.0 1069 556.8 1073" fill="none" stroke="#60A5FA" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 192.2 1203 Q 360.0 1207 527.8 1203" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+      <!-- 6 Modular Specialty Plug-In Bays -->
+      
+          <rect x="258" y="1101.5" width="90" height="30" rx="4" fill="#121E33" stroke="#60A5FA" stroke-width="1.2"/>
+          <circle cx="270" cy="1116.5" r="3.5" fill="#60A5FA"/>
+          <text x="282" y="1120.5" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">FAB</text>
+        
+          <rect x="360" y="1101.5" width="90" height="30" rx="4" fill="#121E33" stroke="#60A5FA" stroke-width="1.2"/>
+          <circle cx="372" cy="1116.5" r="3.5" fill="#60A5FA"/>
+          <text x="384" y="1120.5" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">VEH</text>
+        
+          <rect x="462" y="1101.5" width="90" height="30" rx="4" fill="#121E33" stroke="#60A5FA" stroke-width="1.2"/>
+          <circle cx="474" cy="1116.5" r="3.5" fill="#60A5FA"/>
+          <text x="486" y="1120.5" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">HLTH</text>
+        
+          <rect x="258" y="1143.5" width="90" height="30" rx="4" fill="#121E33" stroke="#60A5FA" stroke-width="1.2"/>
+          <circle cx="270" cy="1158.5" r="3.5" fill="#60A5FA"/>
+          <text x="282" y="1162.5" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">CAR</text>
+        
+          <rect x="360" y="1143.5" width="90" height="30" rx="4" fill="#121E33" stroke="#60A5FA" stroke-width="1.2"/>
+          <circle cx="372" cy="1158.5" r="3.5" fill="#60A5FA"/>
+          <text x="384" y="1162.5" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">DEAL</text>
+        
+          <rect x="462" y="1143.5" width="90" height="30" rx="4" fill="#121E33" stroke="#60A5FA" stroke-width="1.2"/>
+          <circle cx="474" cy="1158.5" r="3.5" fill="#60A5FA"/>
+          <text x="486" y="1162.5" fill="#DBEAFE" font-family="ui-monospace, monospace" font-size="11" font-weight="700">SOC</text>
+        
+    
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="575.3,1137.5 682,1137.5 702,1137.5" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="575.3" cy="1137.5" r="3.5" fill="#60A5FA"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="1075" width="466" height="125" rx="8" fill="#0E1729" stroke="#60A5FA" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="1075" width="9" height="125" rx="3" fill="#60A5FA"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="1087" width="44" height="24" rx="4" fill="#60A5FA" fill-opacity="0.18" stroke="#60A5FA" stroke-width="1"/>
+        <text x="746" y="1103" text-anchor="middle" fill="#60A5FA" font-family="ui-monospace, monospace" font-size="13" font-weight="800">D7</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="1104" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">SPECIALTY BAYS</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="1131" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">6 Plug-In Bays: Fab Lab · Vehicle · Health · Career · Deals · Social</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-7" class="msd-pulse" data-state="idle">
+          <rect x="1062" y="1086" width="94" height="24" rx="12" fill="#64748B" fill-opacity="0.16" stroke="#64748B" stroke-width="1.2"/>
+          <circle cx="1078" cy="1098" r="8" fill="#64748B" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="1098" r="4.2" fill="#64748B" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="1102" fill="#64748B" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">IDLE</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(184.7, 1137.5)">
+          <circle cx="0" cy="0" r="10" fill="#64748B" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#64748B" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+      <g id="deck-8-holodeck" class="msd-deck-hit" data-deck="deck-8-holodeck" data-state="waiting" tabindex="0" role="button" aria-label="HOLODECK SANDBOX &amp; PROTOTYPE LAB" style="cursor:pointer;">
+        <!-- Hull Bulkhead Polygon -->
+        <path d="M 530.6 1225.0 L 529.2 1230.7 L 527.6 1236.4 L 526.0 1242.1 L 524.4 1247.9 L 522.8 1253.6 L 521.1 1259.3 L 519.4 1265.0 L 517.7 1270.7 L 515.9 1276.4 L 514.0 1282.1 L 512.1 1287.9 L 510.2 1293.6 L 508.1 1299.3 L 506.0 1305.0 L 503.8 1310.7 L 501.5 1316.4 L 499.1 1322.1 L 496.6 1327.9 L 493.9 1333.6 L 491.2 1339.3 L 488.3 1345.0 L 485.2 1350.7 L 482.0 1356.4 L 478.6 1362.1 L 474.9 1367.9 L 470.9 1373.6 L 466.6 1379.3 L 461.7 1385.0 L 258.3 1385.0 L 253.4 1379.3 L 249.1 1373.6 L 245.1 1367.9 L 241.4 1362.1 L 238.0 1356.4 L 234.8 1350.7 L 231.7 1345.0 L 228.8 1339.3 L 226.1 1333.6 L 223.4 1327.9 L 220.9 1322.1 L 218.5 1316.4 L 216.2 1310.7 L 214.0 1305.0 L 211.9 1299.3 L 209.8 1293.6 L 207.9 1287.9 L 206.0 1282.1 L 204.1 1276.4 L 202.3 1270.7 L 200.6 1265.0 L 198.9 1259.3 L 197.2 1253.6 L 195.6 1247.9 L 194.0 1242.1 L 192.4 1236.4 L 190.8 1230.7 L 189.4 1225.0 Z" fill="url(#deckFill)" stroke="#FFB000" stroke-width="2" stroke-opacity="0.9" stroke-linejoin="round" class="deck-hull"/>
+        <!-- Inner ceiling/floor ribs following hull contour -->
+        <path d="M 199.2 1233 Q 360.0 1229 520.8 1233" fill="none" stroke="#FFB000" stroke-opacity="0.28" stroke-width="1.2"/>
+        <path d="M 261.2 1378 Q 360.0 1382 458.8 1378" fill="none" stroke="#334155" stroke-width="2"/>
+
+        <!-- Mini Schematic Interior -->
+        
+    <!-- Holodeck: Amber Wireframe Grid Chamber + Prototype Podiums -->
+    <rect x="225" y="1243" width="270" height="124" rx="6" fill="#1C1408" stroke="#FFB000" stroke-width="1.8"/>
+    <line x1="255" y1="1243" x2="255" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="290" y1="1243" x2="290" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="325" y1="1243" x2="325" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="360" y1="1243" x2="360" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="395" y1="1243" x2="395" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="430" y1="1243" x2="430" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="465" y1="1243" x2="465" y2="1367" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/>
+    <line x1="225" y1="1274" x2="495" y2="1274" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="225" y1="1305" x2="495" y2="1305" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/><line x1="225" y1="1336" x2="495" y2="1336" stroke="#FFB000" stroke-opacity="0.38" stroke-width="1"/>
+    <rect x="252" y="1291" width="60" height="28" rx="3" fill="#2E1E06" stroke="#FCD34D" stroke-width="1.4"/>
+    <text x="282" y="1309" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="10" font-weight="700">KEEP</text>
+    <rect x="330" y="1291" width="60" height="28" rx="3" fill="#2E1E06" stroke="#FFB000" stroke-width="1.4"/>
+    <text x="360" y="1309" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, monospace" font-size="10" font-weight="700">TWEAK</text>
+    <rect x="408" y="1291" width="60" height="28" rx="3" fill="#2E1E06" stroke="#FF8C00" stroke-width="1.4"/>
+    <text x="438" y="1309" text-anchor="middle" fill="#FDBA74" font-family="ui-monospace, monospace" font-size="10" font-weight="700">CUT</text>
+  
+
+        <!-- Leader Line to Right Callout Card -->
+        <polyline points="531.0,1305.0 682,1305.0 702,1305.0" fill="none" stroke="#FFB000" stroke-width="1.6" stroke-opacity="0.8"/>
+        <circle cx="531.0" cy="1305.0" r="3.5" fill="#FFB000"/>
+
+        <!-- Right-Side LCARS / NASA Callout Card -->
+        <rect x="704" y="1235" width="466" height="140" rx="8" fill="#0E1729" stroke="#FFB000" stroke-width="1.4" stroke-opacity="0.72" class="callout-card"/>
+        <rect x="704" y="1235" width="9" height="140" rx="3" fill="#FFB000"/>
+
+        <!-- Deck Code Pill -->
+        <rect x="724" y="1247" width="44" height="24" rx="4" fill="#FFB000" fill-opacity="0.18" stroke="#FFB000" stroke-width="1"/>
+        <text x="746" y="1263" text-anchor="middle" fill="#FFB000" font-family="ui-monospace, monospace" font-size="13" font-weight="800">HD</text>
+
+        <!-- Deck Title -->
+        <text x="780" y="1264" fill="#F8FAFC" font-family="'Segoe UI', system-ui, sans-serif" font-size="17" font-weight="800" letter-spacing="0.8">SANDBOX &amp; PROTOTYPE LAB</text>
+
+        <!-- Subsystem Summary -->
+        <text x="724" y="1291" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="12.5" font-weight="500">51 Brainstorm Prototypes · Keep / Tweak / Cut · Deck Assigner</text>
+
+        <!-- Status Badge &amp; Live Pulse Anchor -->
+        <g id="pulse-deck-8-holodeck" class="msd-pulse" data-state="waiting">
+          <rect x="1062" y="1246" width="94" height="24" rx="12" fill="#FFB020" fill-opacity="0.16" stroke="#FFB020" stroke-width="1.2"/>
+          <circle cx="1078" cy="1258" r="8" fill="#FFB020" fill-opacity="0.28" class="pulse-ring"/>
+          <circle cx="1078" cy="1258" r="4.2" fill="#FFB020" filter="url(#glowSoft)" class="pulse-core"/>
+          <text x="1090" y="1262" fill="#FFB020" font-family="ui-monospace, monospace" font-size="10.5" font-weight="800" letter-spacing="0.6">WAITING</text>
+        </g>
+
+        <!-- Secondary Hull Activity Beacon inside the Ship Cutaway -->
+        <g class="hull-pulse" transform="translate(229.0, 1305.0)">
+          <circle cx="0" cy="0" r="10" fill="#FFB020" fill-opacity="0.22" class="pulse-ring"/>
+          <circle cx="0" cy="0" r="4.5" fill="#FFB020" filter="url(#glowSoft)" class="pulse-core"/>
+        </g>
+      </g>
+      
+  </g>
+
+  <!-- Continuous Vertical Turbolift Spine (Left of Center) -->
+  <g id="turbolift-spine" pointer-events="none" clip-path="url(#msdInnerCavityClip)">
+    <rect x="226" y="172" width="22" height="1210" rx="5" fill="#091323" stroke="#38BDF8" stroke-width="1.4" stroke-opacity="0.85"/>
+    <line x1="237" y1="180" x2="237" y2="1374" stroke="url(#turboliftGrad)" stroke-width="4" stroke-dasharray="10 8"/>
+    <circle cx="237" cy="235" r="4" fill="#0B1120" stroke="#38BDF8" stroke-width="1.8"/><circle cx="237" cy="380" r="4" fill="#0B1120" stroke="#F59E0B" stroke-width="1.8"/><circle cx="237" cy="530" r="4" fill="#0B1120" stroke="#28F5A0" stroke-width="1.8"/><circle cx="237" cy="682.5" r="4" fill="#0B1120" stroke="#A78BFA" stroke-width="1.8"/><circle cx="237" cy="832.5" r="4" fill="#0B1120" stroke="#FF4D5E" stroke-width="1.8"/><circle cx="237" cy="982.5" r="4" fill="#0B1120" stroke="#2DD4BF" stroke-width="1.8"/><circle cx="237" cy="1137.5" r="4" fill="#0B1120" stroke="#60A5FA" stroke-width="1.8"/><circle cx="237" cy="1305" r="4" fill="#0B1120" stroke="#FFB000" stroke-width="1.8"/>
+    <!-- Active Turbolift Car at Deck 1 -->
+    <rect x="229" y="220" width="16" height="28" rx="3" fill="#38BDF8" stroke="#E0F2FE" stroke-width="1.2" filter="url(#glowSoft)"/>
+    
+  </g>
+
+  <!-- Continuous Vertical Plasma Reactor Core (Decks 3-5, Right of Center) -->
+  <g id="plasma-core-spine" pointer-events="none" clip-path="url(#msdInnerCavityClip)">
+    <rect x="508" y="464" width="20" height="432" rx="6" fill="#071B1E" stroke="#28F5A0" stroke-width="1.5"/>
+    <line x1="518" y1="472" x2="518" y2="888" stroke="url(#plasmaGrad)" stroke-width="6" stroke-linecap="round" filter="url(#glowSoft)"/>
+    
+      <line x1="510" y1="495" x2="526" y2="495" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="540" x2="526" y2="540" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="585" x2="526" y2="585" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="645" x2="526" y2="645" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="690" x2="526" y2="690" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="735" x2="526" y2="735" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="795" x2="526" y2="795" stroke="#071B1E" stroke-width="2.5"/>
+    
+      <line x1="510" y1="840" x2="526" y2="840" stroke="#071B1E" stroke-width="2.5"/>
+    
+    <text x="518" y="914" text-anchor="middle" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="9" font-weight="700">CORE</text>
+  </g>
+
+
+  <!-- Aft propulsion: EXACTLY THREE NACELLES (port, centerline, starboard) -->
+  <g id="trimaxion-nacelles" pointer-events="none">
+    <!-- swept chrome pylons (port &amp; starboard) -->
+    <g id="nacelle-pylons">
+      <path d="M 262 1376 C 240 1386 214 1396 192 1412 L 214 1430 C 234 1414 252 1404 270 1396 Z" fill="url(#pylonChrome)" stroke="#E8F0FA" stroke-width="1.3" stroke-linejoin="round"/>
+      <path d="M 458 1376 C 480 1386 506 1396 528 1412 L 506 1430 C 486 1414 468 1404 450 1396 Z" fill="url(#pylonChrome)" stroke="#E8F0FA" stroke-width="1.3" stroke-linejoin="round"/>
+      <!-- centerline pylon strut -->
+      <path d="M 351 1430 L 369 1430 L 371 1446 L 349 1446 Z" fill="url(#pylonChrome)" stroke="#E8F0FA" stroke-width="1.2"/>
+    </g>
+    <g id="nacelle-port">
+      <!-- ion exhaust plume -->
+      <path d="M 172.6 1477.0 L 207.4 1477.0 L 198.4 1494.0 L 181.6 1494.0 Z" fill="url(#plumeGrad)" filter="url(#glowIon)"/>
+      <ellipse cx="190.0" cy="1478.0" rx="17.4" ry="4.5" fill="#0A1422" stroke="#7DD3FC" stroke-width="1.4"/>
+      <ellipse cx="190.0" cy="1478.0" rx="11.2" ry="2.6" fill="#BAF0FF" filter="url(#glowSoft)"/>
+      <!-- chrome housing -->
+      <path d="M 162.0 1446.0 C 162.0 1426.0 174.6 1416.0 190.0 1416.0 C 205.4 1416.0 218.0 1426.0 218.0 1446.0 L 218.0 1466.0 Q 218.0 1478.0 206.0 1478.0 L 174.0 1478.0 Q 162.0 1478.0 162.0 1466.0 Z" fill="url(#nacelleBody)" stroke="#E8F0FA" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="164.0" y1="1458.0" x2="216.0" y2="1458.0" stroke="#4B5D73" stroke-width="1.1" stroke-opacity="0.8"/><line x1="164.0" y1="1456.9" x2="216.0" y2="1456.9" stroke="#4B5D73" stroke-width="1.1" stroke-opacity="0.8"/>
+      <!-- longitudinal specular highlight -->
+      <line x1="174.6" y1="1444.0" x2="174.6" y2="1468.0" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.7" stroke-linecap="round"/>
+      <line x1="207.4" y1="1446.0" x2="207.4" y2="1466.0" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"/>
+      <!-- glowing bussard / ion collector cap -->
+      <ellipse cx="190.0" cy="1424.0" rx="18.5" ry="14.0" fill="url(#bussardGlow)" stroke="#DFF6FF" stroke-width="1.6" filter="url(#glowIon)"/>
+      <ellipse cx="185.0" cy="1420.0" rx="5.6" ry="3.4" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    <g id="nacelle-centerline">
+      <!-- ion exhaust plume -->
+      <path d="M 344.5 1485.0 L 375.5 1485.0 L 367.5 1498.0 L 352.5 1498.0 Z" fill="url(#plumeGrad)" filter="url(#glowIon)"/>
+      <ellipse cx="360.0" cy="1486.0" rx="15.5" ry="4.5" fill="#0A1422" stroke="#7DD3FC" stroke-width="1.4"/>
+      <ellipse cx="360.0" cy="1486.0" rx="10.0" ry="2.6" fill="#BAF0FF" filter="url(#glowSoft)"/>
+      <!-- chrome housing -->
+      <path d="M 335.0 1474.0 C 335.0 1454.0 346.2 1444.0 360.0 1444.0 C 373.8 1444.0 385.0 1454.0 385.0 1474.0 L 385.0 1474.0 Q 385.0 1486.0 373.0 1486.0 L 347.0 1486.0 Q 335.0 1486.0 335.0 1474.0 Z" fill="url(#nacelleBody)" stroke="#E8F0FA" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="337.0" y1="1486.0" x2="383.0" y2="1486.0" stroke="#4B5D73" stroke-width="1.1" stroke-opacity="0.8"/><line x1="337.0" y1="1472.5" x2="383.0" y2="1472.5" stroke="#4B5D73" stroke-width="1.1" stroke-opacity="0.8"/>
+      <!-- longitudinal specular highlight -->
+      <line x1="346.2" y1="1472.0" x2="346.2" y2="1476.0" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.7" stroke-linecap="round"/>
+      <line x1="375.5" y1="1474.0" x2="375.5" y2="1474.0" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"/>
+      <!-- glowing bussard / ion collector cap -->
+      <ellipse cx="360.0" cy="1452.0" rx="16.5" ry="12.5" fill="url(#bussardGlow)" stroke="#DFF6FF" stroke-width="1.6" filter="url(#glowIon)"/>
+      <ellipse cx="355.5" cy="1448.0" rx="5.0" ry="3.0" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+    <g id="nacelle-starboard">
+      <!-- ion exhaust plume -->
+      <path d="M 512.6 1477.0 L 547.4 1477.0 L 538.4 1494.0 L 521.6 1494.0 Z" fill="url(#plumeGrad)" filter="url(#glowIon)"/>
+      <ellipse cx="530.0" cy="1478.0" rx="17.4" ry="4.5" fill="#0A1422" stroke="#7DD3FC" stroke-width="1.4"/>
+      <ellipse cx="530.0" cy="1478.0" rx="11.2" ry="2.6" fill="#BAF0FF" filter="url(#glowSoft)"/>
+      <!-- chrome housing -->
+      <path d="M 502.0 1446.0 C 502.0 1426.0 514.6 1416.0 530.0 1416.0 C 545.4 1416.0 558.0 1426.0 558.0 1446.0 L 558.0 1466.0 Q 558.0 1478.0 546.0 1478.0 L 514.0 1478.0 Q 502.0 1478.0 502.0 1466.0 Z" fill="url(#nacelleBody)" stroke="#E8F0FA" stroke-width="1.5" stroke-linejoin="round"/>
+      <line x1="504.0" y1="1458.0" x2="556.0" y2="1458.0" stroke="#4B5D73" stroke-width="1.1" stroke-opacity="0.8"/><line x1="504.0" y1="1456.9" x2="556.0" y2="1456.9" stroke="#4B5D73" stroke-width="1.1" stroke-opacity="0.8"/>
+      <!-- longitudinal specular highlight -->
+      <line x1="514.6" y1="1444.0" x2="514.6" y2="1468.0" stroke="#FFFFFF" stroke-width="2.2" stroke-opacity="0.7" stroke-linecap="round"/>
+      <line x1="547.4" y1="1446.0" x2="547.4" y2="1466.0" stroke="#FFFFFF" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"/>
+      <!-- glowing bussard / ion collector cap -->
+      <ellipse cx="530.0" cy="1424.0" rx="18.5" ry="14.0" fill="url(#bussardGlow)" stroke="#DFF6FF" stroke-width="1.6" filter="url(#glowIon)"/>
+      <ellipse cx="525.0" cy="1420.0" rx="5.6" ry="3.4" fill="#FFFFFF" fill-opacity="0.85"/>
+    </g>
+  </g>
+
+  <text id="turbolift-label" x="150" y="1492" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="9.5" font-weight="700" letter-spacing="0.8">TURBOLIFT</text>
+
+  <!-- Bottom Activity Pulse Legend &amp; Navigation Spec Bar -->
+  <g id="msd-legend">
+    <rect x="28" y="1508" width="1144" height="104" rx="10" fill="#0F172A" stroke="#334155" stroke-width="1.5"/>
+    <text x="52" y="1538" fill="#CBD5E1" font-family="ui-monospace, monospace" font-size="12" font-weight="700" letter-spacing="1.2">LIVE ACTIVITY PULSE MARKERS</text>
+
+    
+      <g transform="translate(52, 1554)">
+        <rect x="0" y="0" width="178" height="40" rx="6" fill="#0A101E" stroke="#64748B" stroke-width="1.2"/>
+        <circle cx="18" cy="20" r="8" fill="#64748B" fill-opacity="0.25"/>
+        <circle cx="18" cy="20" r="4" fill="#64748B"/>
+        <text x="34" y="17" fill="#64748B" font-family="ui-monospace, monospace" font-size="11" font-weight="800">IDLE</text>
+        <text x="34" y="32" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Standby / nominal</text>
+      </g>
+    
+      <g transform="translate(245, 1554)">
+        <rect x="0" y="0" width="178" height="40" rx="6" fill="#0A101E" stroke="#28F5A0" stroke-width="1.2"/>
+        <circle cx="18" cy="20" r="8" fill="#28F5A0" fill-opacity="0.25"/>
+        <circle cx="18" cy="20" r="4" fill="#28F5A0"/>
+        <text x="34" y="17" fill="#28F5A0" font-family="ui-monospace, monospace" font-size="11" font-weight="800">WORKING</text>
+        <text x="34" y="32" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Active bot execution</text>
+      </g>
+    
+      <g transform="translate(455, 1554)">
+        <rect x="0" y="0" width="178" height="40" rx="6" fill="#0A101E" stroke="#FFB020" stroke-width="1.2"/>
+        <circle cx="18" cy="20" r="8" fill="#FFB020" fill-opacity="0.25"/>
+        <circle cx="18" cy="20" r="4" fill="#FFB020"/>
+        <text x="34" y="17" fill="#FFB020" font-family="ui-monospace, monospace" font-size="11" font-weight="800">WAITING</text>
+        <text x="34" y="32" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Awaiting Navigator</text>
+      </g>
+    
+      <g transform="translate(665, 1554)">
+        <rect x="0" y="0" width="178" height="40" rx="6" fill="#0A101E" stroke="#FF3B4E" stroke-width="1.2"/>
+        <circle cx="18" cy="20" r="8" fill="#FF3B4E" fill-opacity="0.25"/>
+        <circle cx="18" cy="20" r="4" fill="#FF3B4E"/>
+        <text x="34" y="17" fill="#FF3B4E" font-family="ui-monospace, monospace" font-size="11" font-weight="800">ALERT</text>
+        <text x="34" y="32" fill="#94A3B8" font-family="'Segoe UI', system-ui, sans-serif" font-size="10.5">Tactical / error attention</text>
+      </g>
+    
+
+    <!-- Click-to-Jump Spec Box -->
+    <rect x="866" y="1526" width="286" height="68" rx="6" fill="#0B1324" stroke="#38BDF8" stroke-width="1.2"/>
+    <text x="882" y="1548" fill="#7DD3FC" font-family="ui-monospace, monospace" font-size="11" font-weight="800" letter-spacing="0.8">INTERACTIVE NAVIGATION SPEC</text>
+    <text x="882" y="1566" fill="#E2E8F0" font-family="'Segoe UI', system-ui, sans-serif" font-size="11.5">Click any deck hull or callout card to jump.</text>
+    <text x="882" y="1583" fill="#94A3B8" font-family="ui-monospace, monospace" font-size="10.5">onSelectDeck(id) · ArrowUp/Down · Enter</text>
+  </g>
+</svg>

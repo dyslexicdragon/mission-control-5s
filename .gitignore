@@ -1,0 +1,22 @@
+# Dependencies
+node_modules/
+
+# Next.js build output
+.next/
+out/
+
+# TypeScript incremental info
+*.tsbuildinfo
+next-env.d.ts
+
+# Local environment & runtime data
+.env
+.env.local
+.env.*.local
+.pglite/
+local-assets/
+
+# Logs & OS files
+npm-debug.log*
+.DS_Store
+Thumbs.db

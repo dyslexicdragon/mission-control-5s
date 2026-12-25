@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g_deck-8-holodeck" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#2C1D07"/>
+      <stop offset="100%" stop-color="#1A1205"/>
+    </radialGradient>
+  </defs>
+
+  <circle cx="256" cy="256" r="236" fill="url(#g_deck-8-holodeck)" stroke="#FFB000" stroke-width="14"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="#FF8C00" stroke-width="3" stroke-dasharray="10 7" stroke-opacity="0.75"/>
+
+  <!-- Top Deck Ribbon -->
+  <rect x="156" y="88" width="200" height="36" rx="18" fill="#070B14" stroke="#FFB000" stroke-width="3.5"/>
+  <text x="256" y="112" text-anchor="middle" fill="#FFB000" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="800" letter-spacing="2.8">HOLODECK</text>
+
+  <!-- Central Mission Emblem (shifted slightly up for generous banner clearance) -->
+  <g transform="translate(0, -14) scale(0.92)" style="transform-origin: 256px 256px;">
+    
+      <!-- Holodeck Amber Wireframe Arch Grid -->
+      <path d="M 148 326 L 148 232 A 108 92 0 0 1 364 232 L 364 326 Z" fill="#120C03" stroke="#FFB000" stroke-width="6"/>
+      <!-- Perspective grid lines -->
+      <line x1="184" y1="184" x2="184" y2="326" stroke="#FFB000" stroke-width="3" stroke-opacity="0.7"/>
+      <line x1="220" y1="154" x2="220" y2="326" stroke="#FFB000" stroke-width="3" stroke-opacity="0.7"/>
+      <line x1="256" y1="142" x2="256" y2="326" stroke="#FFB000" stroke-width="3.5" stroke-opacity="0.85"/>
+      <line x1="292" y1="154" x2="292" y2="326" stroke="#FFB000" stroke-width="3" stroke-opacity="0.7"/>
+      <line x1="328" y1="184" x2="328" y2="326" stroke="#FFB000" stroke-width="3" stroke-opacity="0.7"/>
+      <line x1="148" y1="222" x2="364" y2="222" stroke="#FF8C00" stroke-width="3" stroke-opacity="0.75"/>
+      <line x1="148" y1="264" x2="364" y2="264" stroke="#FF8C00" stroke-width="3" stroke-opacity="0.75"/>
+      <line x1="148" y1="302" x2="364" y2="302" stroke="#FFB000" stroke-width="3.5"/>
+      <!-- Floating Holo Prototype Cube -->
+      <polygon points="256,214 294,236 256,258 218,236" fill="#FDE68A" stroke="#FFB000" stroke-width="3"/>
+      <polygon points="218,236 256,258 256,298 218,276" fill="#FFB000" fill-opacity="0.75" stroke="#FEF3C7" stroke-width="2.5"/>
+      <polygon points="294,236 256,258 256,298 294,276" fill="#FF8C00" fill-opacity="0.85" stroke="#FEF3C7" stroke-width="2.5"/>
+    
+  </g>
+
+  <!-- Bottom Nameplate Banner (100% contained inside every badge shape) -->
+  <rect x="116" y="340" width="280" height="48" rx="9" fill="#070B14" stroke="#FFB000" stroke-width="3.5"/>
+  <text x="256" y="372" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" letter-spacing="1.8">SANDBOX LAB</text>
+  <text x="256" y="411" text-anchor="middle" fill="#FF8C00" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800" letter-spacing="1.8">PROTOTYPE DECK</text>
+</svg>

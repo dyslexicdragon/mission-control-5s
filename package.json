@@ -1,0 +1,37 @@
+{
+  "name": "mission-control-5s",
+  "version": "1.0.0",
+  "description": "Free, open-source, standalone 3D command deck for orchestrating your AI agent fleet.",
+  "license": "MIT",
+  "author": "Dyslexic Dragon",
+  "homepage": "https://dyslexicdragon.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/dyslexicdragon/mission-control-5s.git"
+  },
+  "scripts": {
+    "dev": "next dev -p 3081",
+    "build": "next build",
+    "start": "next start -p 3081",
+    "lint": "eslint src",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "next": "15.5.9",
+    "react": "19.1.0",
+    "react-dom": "19.1.0",
+    "three": "^0.175.0"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3.3.1",
+    "@tailwindcss/postcss": "^4.1.4",
+    "@types/node": "^22.14.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@types/three": "^0.175.0",
+    "eslint": "^9.25.0",
+    "eslint-config-next": "15.5.9",
+    "tailwindcss": "^4.1.4",
+    "typescript": "^5.8.3"
+  }
+}

@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g_deck-3-engineering" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#10322C"/>
+      <stop offset="100%" stop-color="#091D1A"/>
+    </radialGradient>
+  </defs>
+
+  <polygon points="256.0,18.0 462.1,137.0 462.1,375.0 256.0,494.0 49.9,375.0 49.9,137.0" fill="url(#g_deck-3-engineering)" stroke="#28F5A0" stroke-width="14" stroke-linejoin="round"/>
+  <polygon points="256.0,42.0 441.3,149.0 441.3,363.0 256.0,470.0 70.7,363.0 70.7,149.0" fill="none" stroke="#38BDF8" stroke-width="3" stroke-dasharray="10 7" stroke-opacity="0.75"/>
+
+  <!-- Top Deck Ribbon -->
+  <rect x="156" y="88" width="200" height="36" rx="18" fill="#070B14" stroke="#28F5A0" stroke-width="3.5"/>
+  <text x="256" y="112" text-anchor="middle" fill="#28F5A0" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="800" letter-spacing="2.8">DECK 03</text>
+
+  <!-- Central Mission Emblem (shifted slightly up for generous banner clearance) -->
+  <g transform="translate(0, -14) scale(0.92)" style="transform-origin: 256px 256px;">
+    
+      <!-- Plasma Reactor Core Rings -->
+      <ellipse cx="256" cy="256" rx="104" ry="40" transform="rotate(-32 256 256)" fill="none" stroke="#38BDF8" stroke-width="6"/>
+      <ellipse cx="256" cy="256" rx="104" ry="40" transform="rotate(32 256 256)" fill="none" stroke="#28F5A0" stroke-width="6"/>
+      <circle cx="256" cy="256" r="46" fill="#0B2A24" stroke="#28F5A0" stroke-width="7"/>
+      <circle cx="256" cy="256" r="22" fill="#28F5A0"/>
+      <circle cx="256" cy="256" r="9" fill="#FFFFFF"/>
+      <!-- Vertical plasma conduit bars -->
+      <rect x="246" y="156" width="20" height="44" rx="5" fill="#7DD3FC"/>
+      <rect x="246" y="312" width="20" height="44" rx="5" fill="#7DD3FC"/>
+      <polygon points="146.0,246.0 148.5,252.6 155.5,252.9 150.0,257.3 151.9,264.1 146.0,260.2 140.1,264.1 142.0,257.3 136.5,252.9 143.5,252.6" fill="#28F5A0"/>
+      <polygon points="366.0,246.0 368.5,252.6 375.5,252.9 370.0,257.3 371.9,264.1 366.0,260.2 360.1,264.1 362.0,257.3 356.5,252.9 363.5,252.6" fill="#28F5A0"/>
+    
+  </g>
+
+  <!-- Bottom Nameplate Banner (100% contained inside every badge shape) -->
+  <rect x="116" y="340" width="280" height="48" rx="9" fill="#070B14" stroke="#28F5A0" stroke-width="3.5"/>
+  <text x="256" y="372" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" letter-spacing="1.8">ENGINEERING</text>
+  <text x="256" y="411" text-anchor="middle" fill="#38BDF8" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800" letter-spacing="1.8">CORE & REFINERY</text>
+</svg>

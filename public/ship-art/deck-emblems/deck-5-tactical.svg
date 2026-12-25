@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g_deck-5-tactical" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#3B1320"/>
+      <stop offset="100%" stop-color="#230D14"/>
+    </radialGradient>
+  </defs>
+
+  <path d="M 52 72 L 256 26 L 460 72 L 452 292 Q 444 414 256 488 Q 68 414 60 292 Z" fill="url(#g_deck-5-tactical)" stroke="#FF4D5E" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M 74 90 L 256 48 L 438 90 L 431 286 Q 424 394 256 462 Q 88 394 81 286 Z" fill="none" stroke="#FBBF24" stroke-width="3" stroke-dasharray="10 7" stroke-opacity="0.75"/>
+
+  <!-- Top Deck Ribbon -->
+  <rect x="156" y="88" width="200" height="36" rx="18" fill="#070B14" stroke="#FF4D5E" stroke-width="3.5"/>
+  <text x="256" y="112" text-anchor="middle" fill="#FF4D5E" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="800" letter-spacing="2.8">DECK 05</text>
+
+  <!-- Central Mission Emblem (shifted slightly up for generous banner clearance) -->
+  <g transform="translate(0, -14) scale(0.92)" style="transform-origin: 256px 256px;">
+    
+      <!-- Inner Aegis Shield + Reticle -->
+      <path d="M 180 186 L 256 164 L 332 186 L 332 264 Q 332 324 256 356 Q 180 324 180 264 Z" fill="#450A18" stroke="#FF4D5E" stroke-width="7"/>
+      <circle cx="256" cy="256" r="44" fill="none" stroke="#FBBF24" stroke-width="5" stroke-dasharray="14 8"/>
+      <line x1="256" y1="192" x2="256" y2="320" stroke="#FDA4AF" stroke-width="5"/>
+      <line x1="196" y1="256" x2="316" y2="256" stroke="#FDA4AF" stroke-width="5"/>
+      <circle cx="256" cy="256" r="14" fill="#FF4D5E" stroke="#FFFFFF" stroke-width="4"/>
+      <polygon points="150.0,203.0 152.2,208.9 158.6,209.2 153.6,213.2 155.3,219.3 150.0,215.8 144.7,219.3 146.4,213.2 141.4,209.2 147.8,208.9" fill="#FBBF24"/>
+      <polygon points="362.0,203.0 364.2,208.9 370.6,209.2 365.6,213.2 367.3,219.3 362.0,215.8 356.7,219.3 358.4,213.2 353.4,209.2 359.8,208.9" fill="#FBBF24"/>
+    
+  </g>
+
+  <!-- Bottom Nameplate Banner (100% contained inside every badge shape) -->
+  <rect x="116" y="340" width="280" height="48" rx="9" fill="#070B14" stroke="#FF4D5E" stroke-width="3.5"/>
+  <text x="256" y="372" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" letter-spacing="1.8">TACTICAL</text>
+  <text x="256" y="411" text-anchor="middle" fill="#FBBF24" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800" letter-spacing="1.8">DEFENSE · OPSEC</text>
+</svg>

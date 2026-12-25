@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="g_deck-2-ready-room" cx="50%" cy="38%" r="65%">
+      <stop offset="0%" stop-color="#2C2214"/>
+      <stop offset="100%" stop-color="#1A1610"/>
+    </radialGradient>
+  </defs>
+
+  <path d="M 52 72 L 256 26 L 460 72 L 452 292 Q 444 414 256 488 Q 68 414 60 292 Z" fill="url(#g_deck-2-ready-room)" stroke="#F59E0B" stroke-width="14" stroke-linejoin="round"/>
+  <path d="M 74 90 L 256 48 L 438 90 L 431 286 Q 424 394 256 462 Q 88 394 81 286 Z" fill="none" stroke="#FEF3C7" stroke-width="3" stroke-dasharray="10 7" stroke-opacity="0.75"/>
+
+  <!-- Top Deck Ribbon -->
+  <rect x="156" y="88" width="200" height="36" rx="18" fill="#070B14" stroke="#F59E0B" stroke-width="3.5"/>
+  <text x="256" y="112" text-anchor="middle" fill="#F59E0B" font-family="ui-monospace, 'SFMono-Regular', Menlo, monospace" font-size="20" font-weight="800" letter-spacing="2.8">DECK 02</text>
+
+  <!-- Central Mission Emblem (shifted slightly up for generous banner clearance) -->
+  <g transform="translate(0, -14) scale(0.92)" style="transform-origin: 256px 256px;">
+    
+      <!-- Tactical Star-Chart & Project Board -->
+      <rect x="158" y="192" width="196" height="126" rx="12" fill="#121826" stroke="#F59E0B" stroke-width="6"/>
+      <rect x="176" y="212" width="46" height="54" rx="5" fill="#F59E0B" fill-opacity="0.3" stroke="#FCD34D" stroke-width="3.5"/>
+      <rect x="233" y="212" width="46" height="86" rx="5" fill="#F59E0B" fill-opacity="0.45" stroke="#FEF3C7" stroke-width="3.5"/>
+      <rect x="290" y="212" width="46" height="68" rx="5" fill="#28F5A0" fill-opacity="0.35" stroke="#28F5A0" stroke-width="3.5"/>
+      <!-- Compass chevron overlay -->
+      <polygon points="256,158 272,188 256,180 240,188" fill="#FEF3C7"/>
+      <path d="M 186 286 L 204 298 L 222 276" fill="none" stroke="#28F5A0" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+      <polygon points="140.0,169.0 142.2,174.9 148.6,175.2 143.6,179.2 145.3,185.3 140.0,181.8 134.7,185.3 136.4,179.2 131.4,175.2 137.8,174.9" fill="#FCD34D"/>
+      <polygon points="372.0,169.0 374.2,174.9 380.6,175.2 375.6,179.2 377.3,185.3 372.0,181.8 366.7,185.3 368.4,179.2 363.4,175.2 369.8,174.9" fill="#FCD34D"/>
+    
+  </g>
+
+  <!-- Bottom Nameplate Banner (100% contained inside every badge shape) -->
+  <rect x="116" y="340" width="280" height="48" rx="9" fill="#070B14" stroke="#F59E0B" stroke-width="3.5"/>
+  <text x="256" y="372" text-anchor="middle" fill="#F8FAFC" font-family="'Segoe UI', system-ui, -apple-system, sans-serif" font-size="24" font-weight="900" letter-spacing="1.8">READY ROOM</text>
+  <text x="256" y="411" text-anchor="middle" fill="#FEF3C7" font-family="ui-monospace, monospace" font-size="13.5" font-weight="800" letter-spacing="1.8">STRATEGY & PROOF</text>
+</svg>
