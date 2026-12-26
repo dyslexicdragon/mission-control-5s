@@ -1,10 +1,10 @@
-Mission Control 5S - v1.0.1 Portable Edition (Windows x64)
+Mission Control 5S - v1.0.2 Portable Edition (Windows x64)
 Publisher: Dyslexic Dragon (https://dyslexicdragon.com)
 License: MIT (see LICENSE)
 
 QUICK START
 -----------
-Download `Install-Mission-Control-5S.cmd` and double-click it — it automatically downloads the v1.0.1 portable package and sets up Desktop & Start Menu shortcuts.
+Download `Install-Mission-Control-5S.cmd` and double-click it — it automatically downloads the v1.0.2 portable package and sets up Desktop & Start Menu shortcuts.
 
 Or run the portable zip directly:
 1. Extract this entire .zip archive to any folder.

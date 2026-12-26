@@ -1,5 +1,5 @@
 <#
-  Mission Control 5S v1.0.1 - Portable Double-Click Launcher (Windows x64)
+  Mission Control 5S v1.0.2 - Portable Double-Click Launcher (Windows x64)
   Auto-detects Node.js (or guides a clean 1-step portable bootstrap) and opens http://localhost:3081.
 #>
 param(
@@ -15,6 +15,22 @@ $Url = "http://localhost:$Port"
 
 if (-not (Test-Path $ServerJs)) {
   throw "Built standalone server not found at $ServerJs. Make sure you extracted the full zip archive."
+}
+
+
+function Expand-ZipFile([string]$ZipPath, [string]$DestDir) {
+  if (-not (Test-Path -LiteralPath $DestDir)) {
+    New-Item -ItemType Directory -Path $DestDir -Force | Out-Null
+  }
+  $tar = Get-Command tar.exe -ErrorAction SilentlyContinue
+  if ($tar) {
+    & $tar.Source -xf $ZipPath -C $DestDir
+    if ($LASTEXITCODE -ne 0) {
+      throw "tar.exe failed to extract $ZipPath (exit code $LASTEXITCODE)."
+    }
+    return
+  }
+  Expand-Archive -LiteralPath $ZipPath -DestinationPath $DestDir -Force
 }
 
 function Find-NodeExe {
@@ -40,7 +56,7 @@ if (-not $NodeExe) {
     [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
     Invoke-WebRequest -Uri $NodeZipUrl -OutFile $TempZip -UseBasicParsing
     if (Test-Path $TempExtract) { Remove-Item $TempExtract -Recurse -Force }
-    Expand-Archive -Path $TempZip -DestinationPath $TempExtract -Force
+    Expand-ZipFile -ZipPath $TempZip -DestDir $TempExtract
     $ExtractedDir = Join-Path $TempExtract "node-$NodeVer-win-x64"
     New-Item -ItemType Directory -Path (Join-Path $RootDir "node") -Force | Out-Null
     Copy-Item -Path (Join-Path $ExtractedDir "*") -Destination (Join-Path $RootDir "node") -Recurse -Force
@@ -56,7 +72,7 @@ if (-not $NodeExe) {
 
 Write-Host ""
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host "  Mission Control 5S v1.0.1 - Starting on $Url" -ForegroundColor Cyan
+Write-Host "  Mission Control 5S v1.0.2 - Starting on $Url" -ForegroundColor Cyan
 Write-Host "  Press Ctrl+C in this window to stop the server." -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -65,24 +81,29 @@ $env:PORT = "$Port"
 $env:HOSTNAME = "127.0.0.1"
 $env:NODE_ENV = "production"
 
-# Open browser once the local server responds
-Start-Job -ScriptBlock {
-  param($TargetUrl)
-  for ($i = 0; $i -lt 40; $i++) {
+$proc = $null
+try {
+  $proc = Start-Process -FilePath $NodeExe -ArgumentList "server.js" -WorkingDirectory $AppDir -NoNewWindow -PassThru
+  $opened = $false
+  $deadline = (Get-Date).AddSeconds(20)
+  while ((Get-Date) -lt $deadline) {
+    if ($proc.HasExited) { break }
     try {
-      $r = Invoke-WebRequest -Uri "$TargetUrl/deck/bridge" -UseBasicParsing -TimeoutSec 2
+      $r = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/deck/bridge" -UseBasicParsing -TimeoutSec 2
       if ($r.StatusCode -eq 200) {
-        Start-Process $TargetUrl
+        Start-Process $Url
+        $opened = $true
         break
       }
     } catch {}
     Start-Sleep -Milliseconds 500
   }
-} -ArgumentList $Url | Out-Null
-
-Push-Location $AppDir
-try {
-  & $NodeExe "server.js"
+  if (-not $opened) {
+    Write-Host "The server did not respond within 20 seconds. Open $Url yourself if the browser did not open." -ForegroundColor Yellow
+  }
+  Wait-Process -Id $proc.Id
 } finally {
-  Pop-Location
+  if ($proc -and -not $proc.HasExited) {
+    try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch {}
+  }
 }

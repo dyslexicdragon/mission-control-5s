@@ -1,5 +1,5 @@
 <#
-  Mission Control 5S v1.0.1 - Clean Uninstaller
+  Mission Control 5S v1.0.2 - Clean Uninstaller
   Removes %LOCALAPPDATA%\MissionControl5S and Desktop / Start Menu shortcuts.
 #>
 param(
@@ -11,7 +11,7 @@ $InstallDir = Join-Path $env:LOCALAPPDATA "MissionControl5S"
 $DesktopShortcut = Join-Path ([Environment]::GetFolderPath("Desktop")) "Mission Control 5S.lnk"
 $StartMenuDir = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Mission Control 5S"
 
-Write-Host "Mission Control 5S v1.0.1 - Uninstaller" -ForegroundColor Cyan
+Write-Host "Mission Control 5S v1.0.2 - Uninstaller" -ForegroundColor Cyan
 
 if (-not $Quiet) {
   $confirm = Read-Host "Remove Mission Control 5S from $InstallDir and delete shortcuts? (Y/N)"

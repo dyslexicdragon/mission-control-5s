@@ -1,3 +1,22 @@
+# Mission Control 5S — v1.0.2 Release Notes
+
+**Release:** `v1.0.2`  
+**License:** MIT  
+**Publisher:** Dyslexic Dragon (`https://dyslexicdragon.com`)  
+**Repository:** `https://github.com/dyslexicdragon/mission-control-5s`
+
+## What's fixed in v1.0.2
+
+- **Reliable zip extraction:** the installer and the portable Node.js download now extract with Windows `tar.exe` first, and only use `Expand-Archive` if `tar.exe` is not present. Windows PowerShell 5.1's `Expand-Archive` could silently drop `app/node_modules/next/dist/server/next.js`.
+- **Extraction check:** after unpacking, the installer confirms `app\node_modules\next\dist\server\next.js` is present and stops with an error if it is missing.
+- **Portable Node.js is kept on update:** updating an existing install preserves the `node` folder, so portable Node.js does not have to be downloaded again.
+- **Browser opens in the foreground:** the launcher starts the server as a child process, waits on the main window until the app responds, then opens the default browser directly.
+- **1-click installer stays the same:** Download `Install-Mission-Control-5S.cmd` and double-click it — it automatically downloads the v1.0.2 portable package and sets up Desktop & Start Menu shortcuts.
+
+The app itself is the same clean v1.0.0 build.
+
+---
+
 # Mission Control 5S — v1.0.1 Release Notes
 
 **Release:** `v1.0.1`  

@@ -10,7 +10,7 @@
 
 <p align="center">
   <strong>Free, open-source, standalone 3D starship command deck for orchestrating your AI agent fleet.</strong><br/>
-  Built by <a href="https://dyslexicdragon.com">Dyslexic Dragon</a> &middot; MIT License &middot; <code>v1.0.1</code>
+  Built by <a href="https://dyslexicdragon.com">Dyslexic Dragon</a> &middot; MIT License &middot; <code>v1.0.2</code>
 </p>
 
 ---
@@ -43,9 +43,9 @@
 1. **Live Browser Demo (Zero Install)**  
    Try all 8 decks directly in your browser in Demo Mode at [dyslexicdragon.com](https://dyslexicdragon.com).
 2. **Portable Double-Click `.zip` (Windows x64)**  
-   Download `mission-control-5s-v1.0.1-portable-win64.zip` from the [latest GitHub Release](https://github.com/dyslexicdragon/mission-control-5s/releases/latest), unzip anywhere, and double-click `Start-Mission-Control-5S.bat`. Auto-opens `http://localhost:3081` and detects Node.js (or guides a clean 1-step install if missing). If Node.js is missing, press Enter to accept the portable Node.js download.
+   Download `mission-control-5s-v1.0.2-portable-win64.zip` from the [latest GitHub Release](https://github.com/dyslexicdragon/mission-control-5s/releases/latest), unzip anywhere, and double-click `Start-Mission-Control-5S.bat`. Auto-opens `http://localhost:3081` and detects Node.js (or guides a clean 1-step install if missing). If Node.js is missing, press Enter to accept the portable Node.js download.
 3. **1-Click Guided Installer (Windows x64)**  
-   Download `Install-Mission-Control-5S.cmd` and double-click it — it automatically downloads the v1.0.1 portable package and sets up Desktop & Start Menu shortcuts. It installs cleanly into `%LOCALAPPDATA%\MissionControl5S` and includes `Uninstall-Mission-Control-5S.ps1`. Downloading the installer script and zip alongside it still works too.
+   Download `Install-Mission-Control-5S.cmd` and double-click it — it automatically downloads the v1.0.2 portable package and sets up Desktop & Start Menu shortcuts. It installs cleanly into `%LOCALAPPDATA%\MissionControl5S` and includes `Uninstall-Mission-Control-5S.ps1`. Downloading the installer script and zip alongside it still works too.
 4. **MIT Source (Windows, macOS, Linux)**  
    Clone the repository and run locally with Node.js 20+:
    ```bash

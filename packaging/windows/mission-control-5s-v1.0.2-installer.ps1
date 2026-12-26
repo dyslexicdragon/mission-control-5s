@@ -1,12 +1,12 @@
 <#
-  Mission Control 5S v1.0.1 - Minimal-Prompt Guided Installer (Windows x64)
+  Mission Control 5S v1.0.2 - Minimal-Prompt Guided Installer (Windows x64)
   Publisher: Dyslexic Dragon (https://dyslexicdragon.com) | MIT License
 
   Installs into %LOCALAPPDATA%\MissionControl5S, creates Desktop & Start Menu
   shortcuts, includes Uninstall-Mission-Control-5S.ps1, and optionally launches.
 
   Single-file friendly: if the portable zip (or the uninstaller) is not next to
-  this script, it is downloaded automatically from the v1.0.1 GitHub release.
+  this script, it is downloaded automatically from the v1.0.2 GitHub release.
 #>
 param(
   [string]$ZipPath = "",
@@ -17,10 +17,10 @@ param(
 )
 
 $ErrorActionPreference = "Stop"
-$Version = "v1.0.1"
-$ZipName = "mission-control-5s-v1.0.1-portable-win64.zip"
+$Version = "v1.0.2"
+$ZipName = "mission-control-5s-v1.0.2-portable-win64.zip"
 $UninstallName = "Uninstall-Mission-Control-5S.ps1"
-$ReleaseBase = "https://github.com/dyslexicdragon/mission-control-5s/releases/download/v1.0.1"
+$ReleaseBase = "https://github.com/dyslexicdragon/mission-control-5s/releases/download/v1.0.2"
 
 $ScriptDir = ""
 if ($MyInvocation.MyCommand.Path) { $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path }
@@ -33,6 +33,22 @@ $SearchDirs += $ScriptDir
 $SearchDirs = @($SearchDirs | Select-Object -Unique)
 
 [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12
+
+function Expand-ZipFile([string]$ZipPath, [string]$DestDir) {
+  if (-not (Test-Path -LiteralPath $DestDir)) {
+    New-Item -ItemType Directory -Path $DestDir -Force | Out-Null
+  }
+  $tar = Get-Command tar.exe -ErrorAction SilentlyContinue
+  if ($tar) {
+    & $tar.Source -xf $ZipPath -C $DestDir
+    if ($LASTEXITCODE -ne 0) {
+      throw "tar.exe failed to extract $ZipPath (exit code $LASTEXITCODE)."
+    }
+    return
+  }
+  Expand-Archive -LiteralPath $ZipPath -DestinationPath $DestDir -Force
+}
+
 
 function Find-LocalFile([string]$Name) {
   foreach ($dir in $SearchDirs) {
@@ -77,7 +93,7 @@ function Get-ReleaseFile([string]$Name, [string]$Destination) {
 
 Write-Host ""
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host "  Mission Control 5S v1.0.1 - Guided Installer" -ForegroundColor Cyan
+Write-Host "  Mission Control 5S v1.0.2 - Guided Installer" -ForegroundColor Cyan
 Write-Host "  Dyslexic Dragon | MIT Open Source" -ForegroundColor DarkCyan
 Write-Host "====================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -138,17 +154,45 @@ Get-CimInstance Win32_Process -Filter "Name = 'node.exe'" -ErrorAction SilentlyC
     try { Stop-Process -Id $_.ProcessId -Force -ErrorAction SilentlyContinue } catch {}
   }
 
+$PreservedNode = $null
 if (Test-Path -LiteralPath $InstallDir) {
   Write-Host "Updating existing installation..." -ForegroundColor Yellow
+  $ExistingNode = Join-Path $InstallDir "node"
+  if (Test-Path -LiteralPath $ExistingNode) {
+    $PreservedNode = Join-Path $env:TEMP ("MissionControl5S-node-" + [guid]::NewGuid().ToString())
+    Move-Item -LiteralPath $ExistingNode -Destination $PreservedNode
+    Write-Host "Keeping the existing portable Node.js folder." -ForegroundColor Gray
+  }
   Remove-Item -LiteralPath $InstallDir -Recurse -Force
 }
 
 New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
-Write-Host "Extracting Mission Control 5S v1.0.1..." -ForegroundColor Cyan
-Expand-Archive -LiteralPath $ZipPath -DestinationPath $InstallDir -Force
+Write-Host "Extracting Mission Control 5S v1.0.2..." -ForegroundColor Cyan
+try {
+  Expand-ZipFile -ZipPath $ZipPath -DestDir $InstallDir
+} catch {
+  if ($PreservedNode -and (Test-Path -LiteralPath $PreservedNode)) {
+    New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
+    Move-Item -LiteralPath $PreservedNode -Destination (Join-Path $InstallDir "node") -Force
+  }
+  throw
+}
+
+if ($PreservedNode -and (Test-Path -LiteralPath $PreservedNode)) {
+  $NodeDest = Join-Path $InstallDir "node"
+  if (Test-Path -LiteralPath $NodeDest) {
+    Remove-Item -LiteralPath $NodeDest -Recurse -Force
+  }
+  Move-Item -LiteralPath $PreservedNode -Destination $NodeDest
+}
 
 if (-not (Test-Path -LiteralPath (Join-Path $InstallDir "Start-Mission-Control-5S.bat"))) {
   throw "Extraction did not produce Start-Mission-Control-5S.bat in $InstallDir."
+}
+
+$NextJs = Join-Path $InstallDir "app\node_modules\next\dist\server\next.js"
+if (-not (Test-Path -LiteralPath $NextJs)) {
+  throw "Extraction is incomplete: missing $NextJs. Delete $InstallDir and run the installer again."
 }
 
 if ($LocalUninstaller -and (Test-Path -LiteralPath $LocalUninstaller)) {
@@ -168,7 +212,7 @@ $DesktopShortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) "Miss
 $sc1 = $WshShell.CreateShortcut($DesktopShortcutPath)
 $sc1.TargetPath = $LauncherBat
 $sc1.WorkingDirectory = $InstallDir
-$sc1.Description = "Launch Mission Control 5S v1.0.1 (http://localhost:3081)"
+$sc1.Description = "Launch Mission Control 5S v1.0.2 (http://localhost:3081)"
 if (Test-Path -LiteralPath $IconPath) { $sc1.IconLocation = $IconPath }
 $sc1.Save()
 
@@ -178,7 +222,7 @@ $StartShortcutPath = Join-Path $StartMenuDir "Mission Control 5S.lnk"
 $sc2 = $WshShell.CreateShortcut($StartShortcutPath)
 $sc2.TargetPath = $LauncherBat
 $sc2.WorkingDirectory = $InstallDir
-$sc2.Description = "Launch Mission Control 5S v1.0.1 (http://localhost:3081)"
+$sc2.Description = "Launch Mission Control 5S v1.0.2 (http://localhost:3081)"
 if (Test-Path -LiteralPath $IconPath) { $sc2.IconLocation = $IconPath }
 $sc2.Save()
 
