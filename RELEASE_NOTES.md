@@ -1,3 +1,20 @@
+# Mission Control 5S — v1.0.1 Release Notes
+
+**Release:** `v1.0.1`  
+**License:** MIT  
+**Publisher:** Dyslexic Dragon (`https://dyslexicdragon.com`)  
+**Repository:** `https://github.com/dyslexicdragon/mission-control-5s`
+
+## What's fixed in v1.0.1
+
+- **Windows PowerShell 5.1 launcher crash fixed:** launcher and installer scripts are now 100% plain ASCII, so Windows PowerShell 5.1 no longer misreads them and closes with an error.
+- **True 1-click installer:** Download `Install-Mission-Control-5S.cmd` and double-click it — it automatically downloads the v1.0.1 portable package and sets up Desktop & Start Menu shortcuts. You no longer need to download the installer script and the zip separately. Downloading all files together still works.
+- **Portable Node.js prompt defaults to Yes:** if Node.js is missing, the launcher asks `Download portable Node.js v22 LTS into this folder now? [Y/n]`. Pressing Enter now downloads it.
+
+The app itself is the same clean v1.0.0 build.
+
+---
+
 # Mission Control 5S — v1.0.0 Release Notes
 
 **Release:** `v1.0.0`  
