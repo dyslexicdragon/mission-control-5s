@@ -1,26 +1,27 @@
 <#
-  Mission Control 5S v1.0.2 - Minimal-Prompt Guided Installer (Windows x64)
+  Mission Control 5S v1.0.3 - Minimal-Prompt Guided Installer (Windows x64)
   Publisher: Dyslexic Dragon (https://dyslexicdragon.com) | MIT License
 
   Installs into %LOCALAPPDATA%\MissionControl5S, creates Desktop & Start Menu
   shortcuts, includes Uninstall-Mission-Control-5S.ps1, and optionally launches.
 
   Single-file friendly: if the portable zip (or the uninstaller) is not next to
-  this script, it is downloaded automatically from the v1.0.2 GitHub release.
+  this script, it is downloaded automatically from the v1.0.3 GitHub release.
 #>
 param(
   [string]$ZipPath = "",
   [string]$InstallDir = (Join-Path $env:LOCALAPPDATA "MissionControl5S"),
   [string]$SourceDir = "",
   [switch]$NoLaunch,
-  [switch]$Quiet
+  [switch]$Quiet,
+  [switch]$NoShortcut
 )
 
 $ErrorActionPreference = "Stop"
-$Version = "v1.0.2"
-$ZipName = "mission-control-5s-v1.0.2-portable-win64.zip"
+$Version = "v1.0.3"
+$ZipName = "mission-control-5s-v1.0.3-portable-win64.zip"
 $UninstallName = "Uninstall-Mission-Control-5S.ps1"
-$ReleaseBase = "https://github.com/dyslexicdragon/mission-control-5s/releases/download/v1.0.2"
+$ReleaseBase = "https://github.com/dyslexicdragon/mission-control-5s/releases/download/v1.0.3"
 
 $ScriptDir = ""
 if ($MyInvocation.MyCommand.Path) { $ScriptDir = Split-Path -Parent $MyInvocation.MyCommand.Path }
@@ -93,7 +94,7 @@ function Get-ReleaseFile([string]$Name, [string]$Destination) {
 
 Write-Host ""
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host "  Mission Control 5S v1.0.2 - Guided Installer" -ForegroundColor Cyan
+Write-Host "  Mission Control 5S v1.0.3 - Guided Installer" -ForegroundColor Cyan
 Write-Host "  Dyslexic Dragon | MIT Open Source" -ForegroundColor DarkCyan
 Write-Host "====================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -167,7 +168,7 @@ if (Test-Path -LiteralPath $InstallDir) {
 }
 
 New-Item -ItemType Directory -Path $InstallDir -Force | Out-Null
-Write-Host "Extracting Mission Control 5S v1.0.2..." -ForegroundColor Cyan
+Write-Host "Extracting Mission Control 5S v1.0.3..." -ForegroundColor Cyan
 try {
   Expand-ZipFile -ZipPath $ZipPath -DestDir $InstallDir
 } catch {
@@ -203,32 +204,39 @@ if ($DownloadedZip) {
   Remove-Item -LiteralPath $ZipPath -Force -ErrorAction SilentlyContinue
 }
 
-# Create Desktop & Start Menu shortcuts
-$WshShell = New-Object -ComObject WScript.Shell
-$LauncherBat = Join-Path $InstallDir "Start-Mission-Control-5S.bat"
-$IconPath = Join-Path $InstallDir "app\public\favicon.ico"
+if (-not $NoShortcut) {
+  # Create Desktop & Start Menu shortcuts
+  $WshShell = New-Object -ComObject WScript.Shell
+  $LauncherBat = Join-Path $InstallDir "Start-Mission-Control-5S.bat"
+  $IconPath = Join-Path $InstallDir "app\public\favicon.ico"
 
-$DesktopShortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) "Mission Control 5S.lnk"
-$sc1 = $WshShell.CreateShortcut($DesktopShortcutPath)
-$sc1.TargetPath = $LauncherBat
-$sc1.WorkingDirectory = $InstallDir
-$sc1.Description = "Launch Mission Control 5S v1.0.2 (http://localhost:3081)"
-if (Test-Path -LiteralPath $IconPath) { $sc1.IconLocation = $IconPath }
-$sc1.Save()
+  $DesktopShortcutPath = Join-Path ([Environment]::GetFolderPath("Desktop")) "Mission Control 5S.lnk"
+  $sc1 = $WshShell.CreateShortcut($DesktopShortcutPath)
+  $sc1.TargetPath = $LauncherBat
+  $sc1.WorkingDirectory = $InstallDir
+  $sc1.Description = "Launch Mission Control 5S v1.0.3 (http://localhost:3081)"
+  if (Test-Path -LiteralPath $IconPath) { $sc1.IconLocation = $IconPath }
+  $sc1.Save()
 
-$StartMenuDir = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Mission Control 5S"
-New-Item -ItemType Directory -Path $StartMenuDir -Force | Out-Null
-$StartShortcutPath = Join-Path $StartMenuDir "Mission Control 5S.lnk"
-$sc2 = $WshShell.CreateShortcut($StartShortcutPath)
-$sc2.TargetPath = $LauncherBat
-$sc2.WorkingDirectory = $InstallDir
-$sc2.Description = "Launch Mission Control 5S v1.0.2 (http://localhost:3081)"
-if (Test-Path -LiteralPath $IconPath) { $sc2.IconLocation = $IconPath }
-$sc2.Save()
+  $StartMenuDir = Join-Path $env:APPDATA "Microsoft\Windows\Start Menu\Programs\Mission Control 5S"
+  New-Item -ItemType Directory -Path $StartMenuDir -Force | Out-Null
+  $StartShortcutPath = Join-Path $StartMenuDir "Mission Control 5S.lnk"
+  $sc2 = $WshShell.CreateShortcut($StartShortcutPath)
+  $sc2.TargetPath = $LauncherBat
+  $sc2.WorkingDirectory = $InstallDir
+  $sc2.Description = "Launch Mission Control 5S v1.0.3 (http://localhost:3081)"
+  if (Test-Path -LiteralPath $IconPath) { $sc2.IconLocation = $IconPath }
+  $sc2.Save()
+
+} else {
+  Write-Host "Skipping Desktop and Start Menu shortcuts (-NoShortcut)." -ForegroundColor Gray
+}
 
 Write-Host ""
 Write-Host "Installed cleanly to: $InstallDir" -ForegroundColor Green
-Write-Host "Shortcuts created on Desktop and Start Menu." -ForegroundColor Green
+if (-not $NoShortcut) {
+  Write-Host "Shortcuts created on Desktop and Start Menu." -ForegroundColor Green
+}
 Write-Host "Uninstall anytime via: $InstallDir\$UninstallName" -ForegroundColor Gray
 
 if (-not $NoLaunch) {

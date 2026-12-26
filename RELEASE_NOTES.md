@@ -1,3 +1,23 @@
+# Mission Control 5S - v1.0.3 Release Notes
+
+**Release:** `v1.0.3`  
+**License:** MIT  
+**Publisher:** Dyslexic Dragon (`https://dyslexicdragon.com`)  
+**Repository:** `https://github.com/dyslexicdragon/mission-control-5s`
+
+## What's fixed in v1.0.3
+
+- **Port already in use:** before starting, the launcher checks whether port 3081 is already listening. If another app is using it, the launcher stops right away with a clear message instead of waiting 20 seconds and then showing an error.
+- **Already running:** if Mission Control 5S is already running and you open the launcher again, it opens your browser to the running copy and exits cleanly instead of trying to start a second server.
+- **Early server exit:** if the server stops before it is ready, the launcher reports the exit code and exits instead of calling Wait-Process on a process that already ended.
+- **`-NoShortcut` installer switch:** pass `-NoShortcut` to install without creating or overwriting the Desktop and Start Menu shortcuts. Normal installs still create both shortcuts.
+- **`-NoBrowser` launcher switch:** pass `-NoBrowser` to start Mission Control 5S without opening the browser.
+- **Plain ASCII readme:** `README-PORTABLE.txt` no longer contains a non-ASCII dash, so every launcher, installer, and readme file in the Windows package is plain ASCII.
+
+The app itself is the same clean v1.0.0 build.
+
+---
+
 # Mission Control 5S — v1.0.2 Release Notes
 
 **Release:** `v1.0.2`  

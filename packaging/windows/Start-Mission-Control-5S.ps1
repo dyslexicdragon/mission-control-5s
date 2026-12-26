@@ -1,9 +1,10 @@
 <#
-  Mission Control 5S v1.0.2 - Portable Double-Click Launcher (Windows x64)
+  Mission Control 5S v1.0.3 - Portable Double-Click Launcher (Windows x64)
   Auto-detects Node.js (or guides a clean 1-step portable bootstrap) and opens http://localhost:3081.
 #>
 param(
-  [int]$Port = 3081
+  [int]$Port = 3081,
+  [switch]$NoBrowser
 )
 
 $ErrorActionPreference = "Stop"
@@ -33,11 +34,51 @@ function Expand-ZipFile([string]$ZipPath, [string]$DestDir) {
   Expand-Archive -LiteralPath $ZipPath -DestinationPath $DestDir -Force
 }
 
+
+function Test-PortListening([int]$CheckPort) {
+  $client = New-Object System.Net.Sockets.TcpClient
+  try {
+    $async = $client.BeginConnect("127.0.0.1", $CheckPort, $null, $null)
+    $signaled = $async.AsyncWaitHandle.WaitOne(800, $false)
+    if (-not $signaled) { return $false }
+    $client.EndConnect($async)
+    return $client.Connected
+  } catch {
+    return $false
+  } finally {
+    $client.Close()
+  }
+}
+
+function Test-MissionControlPage([int]$CheckPort) {
+  try {
+    $response = Invoke-WebRequest -Uri "http://127.0.0.1:$CheckPort/deck/bridge" -UseBasicParsing -TimeoutSec 3
+    if ($response.StatusCode -eq 200) {
+      $body = [string]$response.Content
+      if ($body -like "*Mission Control*") { return $true }
+    }
+  } catch {}
+  return $false
+}
+
 function Find-NodeExe {
   if (Test-Path $LocalNodeExe) { return $LocalNodeExe }
   $cmd = Get-Command node -ErrorAction SilentlyContinue
   if ($cmd) { return $cmd.Source }
   return $null
+}
+
+# If something is already listening on this port, do not start a second server.
+if (Test-PortListening -CheckPort $Port) {
+  if (Test-MissionControlPage -CheckPort $Port) {
+    Write-Host "Mission Control 5S is already running at http://localhost:$Port - opening your browser..." -ForegroundColor Green
+    if (-not $NoBrowser) {
+      Start-Process $Url
+    }
+    exit 0
+  }
+  Write-Host "Port $Port is already in use by another app. Close that app or launch with: Start-Mission-Control-5S.ps1 -Port 3082" -ForegroundColor Yellow
+  exit 1
 }
 
 $NodeExe = Find-NodeExe
@@ -72,7 +113,7 @@ if (-not $NodeExe) {
 
 Write-Host ""
 Write-Host "====================================================" -ForegroundColor Cyan
-Write-Host "  Mission Control 5S v1.0.2 - Starting on $Url" -ForegroundColor Cyan
+Write-Host "  Mission Control 5S v1.0.3 - Starting on $Url" -ForegroundColor Cyan
 Write-Host "  Press Ctrl+C in this window to stop the server." -ForegroundColor Gray
 Write-Host "====================================================" -ForegroundColor Cyan
 Write-Host ""
@@ -84,6 +125,7 @@ $env:NODE_ENV = "production"
 $proc = $null
 try {
   $proc = Start-Process -FilePath $NodeExe -ArgumentList "server.js" -WorkingDirectory $AppDir -NoNewWindow -PassThru
+  $null = $proc.Handle
   $opened = $false
   $deadline = (Get-Date).AddSeconds(20)
   while ((Get-Date) -lt $deadline) {
@@ -91,17 +133,26 @@ try {
     try {
       $r = Invoke-WebRequest -Uri "http://127.0.0.1:$Port/deck/bridge" -UseBasicParsing -TimeoutSec 2
       if ($r.StatusCode -eq 200) {
-        Start-Process $Url
+        if (-not $NoBrowser) {
+          Start-Process $Url
+        }
         $opened = $true
         break
       }
     } catch {}
     Start-Sleep -Milliseconds 500
   }
+  if ($proc.HasExited) {
+    Write-Host "Mission Control 5S stopped before it was ready (exit code $($proc.ExitCode))." -ForegroundColor Red
+    Write-Host "If port $Port is already in use, close the other app or launch with: Start-Mission-Control-5S.ps1 -Port 3082" -ForegroundColor Yellow
+    exit 1
+  }
   if (-not $opened) {
     Write-Host "The server did not respond within 20 seconds. Open $Url yourself if the browser did not open." -ForegroundColor Yellow
   }
-  Wait-Process -Id $proc.Id
+  if (-not $proc.HasExited) {
+    Wait-Process -Id $proc.Id
+  }
 } finally {
   if ($proc -and -not $proc.HasExited) {
     try { Stop-Process -Id $proc.Id -Force -ErrorAction SilentlyContinue } catch {}
